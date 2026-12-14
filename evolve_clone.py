@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Apply Phase-1 gradual improvements to garfield-theatre-cloned:
   1. Inject gentle polish.css into all 9 cloned pages.
-  2. Upgrade /shows/index.html with oversized school-year cards (Fall -> Spring).
-  3. Replace the blank GoDaddy /calendar/index.html widget with a clean Events List
-     populated from Garfield's live Outlook/SharePoint ICS feed + Les Misérables TBA.
+  2. Upgrade /shows/index.html inside a purple-framed stage panel with oversized
+     school-year cards (Fall -> Winter -> Spring), clear dates on every card,
+     and all 2026-27 shows including The Mysteries of Camp Evergreen.
+  3. Replace /calendar/index.html with a purple-framed Events List populated
+     from Garfield's live Outlook/SharePoint ICS feed + upcoming 2026-27 dates.
 """
 import hashlib
 import html
@@ -19,8 +21,6 @@ BP = "/garfield-theatre-cloned"
 ICS_URL = "https://outlook.office365.com/owa/calendar/d8f858e473e84afaaf379754d468580f@garfieldstage.org/b46fe92880774a75ba31feab68eb0ec81605346851348215131/calendar.ics"
 
 ASSET_COPIES = [
-    ("artwork/ride-the-cyclone.png", "ride-the-cyclone.png"),
-    ("artwork/les-miserables.jpg", "les-miserables.jpg"),
     ("artwork/almost-maine.jpg", "almost-maine.jpg"),
     ("artwork/james-and-the-giant-peach.jpg", "james-and-the-giant-peach.jpg"),
     ("artwork/addams-family.png", "addams-family.png"),
@@ -34,104 +34,137 @@ ASSET_COPIES = [
     ("photos/dramatic-paws/dramatic-paws-01.jpg", "dramatic-paws.jpg"),
 ]
 
+# Official 2026-27 posters already mirrored from garfieldstage.org
+CLONE_POSTERS = {
+    "ride-the-cyclone": f"{BP}/assets/img/ws-055ae8cbd2.png",
+    "camp-evergreen": f"{BP}/assets/img/ws-c05aa27fca.png",
+    "les-miserables": f"{BP}/assets/img/ws-c615282f95.png",
+}
+
 SCHOOL_YEARS = [
-    ("2026–27 School Year", "featured", "Current season — Fall through Spring Musical", [
+    ("2026–27 School Year", "featured", "Fall Musical · Winter Play · Spring Musical", [
         {
-            "kicker": "Fall Production · October 2026",
+            "kicker": "Fall Musical",
             "title": "Ride the Cyclone",
-            "img": "ride-the-cyclone.png",
+            "date": "October 23–31, 2026",
+            "upcoming": False,
+            "img_url": CLONE_POSTERS["ride-the-cyclone"],
             "mode": "is-art",
-            "desc": "Six teenagers from a Canadian chamber choir find themselves in limbo after a roller coaster accident, each competing for the chance to return to life.",
-            "meta": "Performed Oct 23–31, 2026 · Quincy Jones Auditorium",
+            "desc": "Six students. One last chance. Music and lyrics by Jacob Richmond and Brooke Maxwell.",
+            "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
             "actions": [
-                ("Photos on Flickr", "https://www.flickr.com/photos/garfieldstage/", "gt-btn-outline"),
+                ("Show Times & Events", f"{BP}/calendar/", "gt-btn-outline"),
             ],
         },
         {
-            "kicker": "Spring Musical · Auditions",
-            "title": "Les Misérables",
-            "img": "les-miserables.jpg",
+            "kicker": "Winter Play",
+            "title": "The Mysteries of Camp Evergreen",
+            "date": "January 12–16, 2027",
+            "upcoming": True,
+            "img_url": CLONE_POSTERS["camp-evergreen"],
             "mode": "is-art",
-            "desc": "Set against 19th-century France and the 1832 Paris uprising, following Jean Valjean, Inspector Javert, Fantine, Cosette, Marius, and Éponine through a story of redemption, justice, and courage.",
-            "meta": "Directed by Natalie Gress · Music Directed by Blake Saunders · Quincy Jones Auditorium",
+            "desc": "Garfield High School Theatre's 2026–27 Winter Play on stage at the Quincy Jones Performing Arts Center.",
+            "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
             "actions": [
-                ("Sign Up / Info Packet", "https://linktr.ee/garfieldtheatre", "gt-btn-gold"),
+                ("Buy Tickets", "https://gstage.booktix.com/", "gt-btn-gold"),
+            ],
+        },
+        {
+            "kicker": "Spring Musical",
+            "title": "Les Misérables",
+            "date": "Spring 2027 · Auditions Open",
+            "upcoming": True,
+            "img_url": CLONE_POSTERS["les-miserables"],
+            "mode": "is-art",
+            "desc": "Set against the 1832 Paris uprising, following Jean Valjean and Inspector Javert in an epic story of redemption, justice, courage, and hope.",
+            "meta": "Directed by Natalie Gress · Music Directed by Blake Saunders",
+            "actions": [
+                ("Audition Sign-Up & Packet", "https://linktr.ee/garfieldtheatre", "gt-btn-gold"),
                 ("Audition Form", "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WNEx1HRgMkiHg1Hqb23SJ61RDDwdwpdFlHhR69XGB9ZURElTMkZXTDBXQktHTE85VEc0RUg4NVFIQi4u", "gt-btn-outline"),
             ],
         },
     ]),
     ("2025–26 School Year", "archive", "Fall Play · Winter Play · Spring Musical", [
         {
-            "kicker": "Fall Play · November 2025",
+            "kicker": "Fall Play",
             "title": "Almost, Maine",
+            "date": "November 14–22, 2025",
             "img": "almost-maine.jpg",
             "mode": "is-art",
-            "desc": "One cold winter night under the northern lights, the residents of Almost, Maine find themselves falling in and out of love in unexpected and hilarious ways.",
-            "meta": "Directed by Natalie Gress & Neely Seams · Nov 14–22, 2025",
+            "desc": "One cold winter night under the northern lights, the residents of Almost, Maine fall in and out of love in unexpected and hilarious ways.",
+            "meta": "Directed by Natalie Gress & Neely Seams · Quincy Jones PAC",
         },
         {
-            "kicker": "Winter Play · January 2026",
+            "kicker": "Winter Play",
             "title": "James and the Giant Peach",
+            "date": "January 13–17, 2026",
             "img": "james-and-the-giant-peach.jpg",
             "mode": "is-art",
             "desc": "Roald Dahl's children's classic performed for elementary school audiences and public weekend performances.",
-            "meta": "Jan 13–17, 2026 · Public performances with ASL interpretation",
+            "meta": "Quincy Jones Performing Arts Center · ASL interpretation",
         },
         {
-            "kicker": "Spring Musical · May 2026",
+            "kicker": "Spring Musical",
             "title": "The Addams Family!",
+            "date": "May 15–23, 2026",
             "img": "addams-family.png",
             "mode": "is-art",
             "desc": "America's darkest family comes to life in an original musical about love, family, honesty, and growing up.",
-            "meta": "Directed by Natalie Gress · Music Directed by Blake Saunders · May 15–23, 2026",
+            "meta": "Directed by Natalie Gress · Music Directed by Blake Saunders",
         },
     ]),
     ("2023–24 School Year", "archive", "Fall Play · Winter Play · Spring Musical", [
         {
-            "kicker": "Fall Play · November 2023",
+            "kicker": "Fall Play",
             "title": "The Play That Goes Wrong",
+            "date": "November 2023",
             "img": "play-that-goes-wrong.jpg",
             "mode": "is-art",
             "desc": "Physical comedy and theatrical chaos with student-built collapsing scenery, props, and ensemble timing.",
-            "meta": "November 2023 · Quincy Jones Auditorium",
+            "meta": "Quincy Jones Performing Arts Center",
         },
         {
-            "kicker": "Winter Play · 2024",
+            "kicker": "Winter Play",
             "title": "Love, Loss, and What I Wore",
+            "date": "Winter 2024",
             "img": "love-loss-and-what-i-wore.jpg",
             "mode": "is-photo",
             "desc": "By Nora Ephron & Delia Ephron — intimate stories of memory, friendship, and identity told through the clothes we remember.",
-            "meta": "Winter 2024 · Garfield High School Theatre",
+            "meta": "Garfield High School Theatre",
         },
         {
-            "kicker": "Spring Musical · May 2024",
+            "kicker": "Spring Musical",
             "title": "Into the Woods",
+            "date": "May 14–18, 2024",
             "img": "into-the-woods.jpg",
             "mode": "is-art",
-            "desc": "Stephen Sondheim and James Lapine's fairy-tale musical performed with a full student cast, live pit orchestra, and student design crews.",
-            "meta": "Directed by Natalie Gress · Music Directed by Blake Saunders · May 2024",
+            "desc": "Stephen Sondheim and James Lapine's fairy-tale musical performed with a full student cast, pit orchestra, and design crews.",
+            "meta": "Directed by Natalie Gress · Music Directed by Blake Saunders",
         },
     ]),
     ("2022–23 School Year", "archive", "Fall Play · Winter Play · Spring Musical", [
         {
             "kicker": "Fall Play",
             "title": "Twelfth Night",
+            "date": "Fall 2022",
             "img": "twelfth-night.jpg",
             "mode": "is-photo",
             "desc": "Shakespeare's comedy of shipwrecks, disguises, and music on the Garfield stage.",
-            "meta": "2022–23 School Year · Garfield High School Theatre",
+            "meta": "Garfield High School Theatre",
         },
         {
             "kicker": "Winter Play",
             "title": "Alice at Wonderland",
+            "date": "Winter 2023",
             "img": "alice-at-wonderland.jpg",
             "mode": "is-photo",
             "desc": "Down the rabbit hole with Garfield High School Theatre's cast and student tech crew.",
-            "meta": "2022–23 School Year · Garfield High School Theatre",
+            "meta": "Garfield High School Theatre",
         },
         {
-            "kicker": "Spring Musical · 2023",
+            "kicker": "Spring Musical",
             "title": "Matilda the Musical",
+            "date": "Spring 2023",
             "img": "matilda.jpg",
             "mode": "is-art",
             "desc": "Roald Dahl's musical about courage, imagination, and standing up for what's right.",
@@ -140,38 +173,42 @@ SCHOOL_YEARS = [
     ]),
     ("2021–22 School Year", "archive", "Fall Play", [
         {
-            "kicker": "Fall Play · November 2021",
+            "kicker": "Fall Play",
             "title": "Radium Girls",
+            "date": "November 12–20, 2021",
             "img": "radium-girls.jpg",
             "mode": "is-art",
             "desc": "D.W. Gregory's drama telling the true story of the dial painters who fought for justice in the 1920s.",
-            "meta": "Directed by Natalie Gress · November 2021",
+            "meta": "Directed by Natalie Gress · Quincy Jones PAC",
         },
     ]),
     ("Student-Led Programs", "archive", "Open to all Garfield students — no experience required", [
         {
             "kicker": "Student Showcase",
             "title": "Dramatic Paws",
+            "date": "3+ Showcases Each Year",
             "img": "dramatic-paws.jpg",
             "mode": "is-photo",
-            "desc": "Students direct, stage manage, design, and produce 3+ showcases a year of student-created theatre, improv, video, music, and spoken word.",
+            "desc": "Students direct, stage manage, design, and produce showcases of student-created theatre, improv, video, music, and spoken word.",
             "meta": "Run by Garfield Thespians — Troupe #5419",
         },
         {
             "kicker": "Freshman Festival",
             "title": "5 Plays, 5 Days",
+            "date": "Annual Freshman Festival",
             "img": "",
             "mode": "plate",
             "desc": "Five days from script selection to performance — one-act plays designed specifically for freshmen getting started in theatre at Garfield.",
             "meta": "Open to incoming & current freshmen",
         },
         {
-            "kicker": "Weekly Club · Fridays",
+            "kicker": "Weekly Club",
             "title": "Improv Club",
+            "date": "Fridays · After School",
             "img": "",
             "mode": "plate",
-            "desc": "Meets every Friday in the blackbox theatre (Q120), guided by local improviser and teaching artist Ben Lidgus. Performs independently and during Dramatic Paws.",
-            "meta": "Every Friday · Blackbox Theatre (Q120)",
+            "desc": "Meets every Friday in the blackbox theatre (Q120), guided by local improviser and teaching artist Ben Lidgus.",
+            "meta": "Blackbox Theatre (Q120) · Performs at Dramatic Paws & Hogan Cup",
         },
     ]),
 ]
@@ -187,9 +224,10 @@ def render_shows_body() -> str:
         grid_cls = "gt-grid-featured" if kind == "featured" else "gt-grid-archive"
         cards = []
         for s in items:
-            if s["img"]:
+            src = s.get("img_url") or (f"{BP}/assets/shows/{s['img']}" if s.get("img") else "")
+            if src:
                 media = (f'<div class="gt-card-media {s["mode"]}">'
-                         f'<img src="{BP}/assets/shows/{esc(s["img"])}" alt="{esc(s["title"])}" loading="lazy">'
+                         f'<img src="{esc(src)}" alt="{esc(s["title"])}" loading="lazy">'
                          f'</div>')
             else:
                 media = (f'<div class="gt-card-media"><div class="gt-card-plate">'
@@ -198,16 +236,18 @@ def render_shows_body() -> str:
                          f'</div></div>')
             actions_html = ""
             if s.get("actions"):
-                btns = "".join(
-                    f'<a class="gt-btn {cls}" href="{esc(href)}" target="_blank" rel="noopener">{esc(lbl)}</a>'
-                    for lbl, href, cls in s["actions"]
-                )
-                actions_html = f'<div class="gt-card-actions">{btns}</div>'
+                btns = []
+                for lbl, href, cls in s["actions"]:
+                    ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+                    btns.append(f'<a class="gt-btn {cls}" href="{esc(href)}"{ext}>{esc(lbl)}</a>')
+                actions_html = f'<div class="gt-card-actions">{"".join(btns)}</div>'
+            date_cls = "gt-card-date is-upcoming" if s.get("upcoming") else "gt-card-date"
             cards.append(f"""<article class="gt-show-card">
 {media}
 <div class="gt-card-body">
 <p class="gt-card-kicker">{esc(s["kicker"])}</p>
 <h3>{esc(s["title"])}</h3>
+<span class="{date_cls}">{esc(s["date"])}</span>
 <p class="gt-card-desc">{esc(s["desc"])}</p>
 <p class="gt-card-meta">{esc(s["meta"])}</p>
 {actions_html}
@@ -221,21 +261,26 @@ def render_shows_body() -> str:
 <div class="{grid_cls}">{''.join(cards)}</div>
 </div>""")
 
-    return f"""<div class="gt-page-intro">
+    return f"""<!-- GT-EVOLVED-START -->
+<div class="gt-purple-canvas">
+<div class="gt-framed-panel">
+<div class="gt-page-intro">
 <div class="gt-wrap">
 <h1>Shows &amp; Productions</h1>
-<p>Three mainstage productions each school year in the Quincy Jones Auditorium — fall, winter, and spring musical — plus student-led showcases and clubs. Tickets are sold through <a href="https://gstage.booktix.com/" target="_blank" rel="noopener" style="color:#4B237A;font-weight:700;">gstage.booktix.com</a>.</p>
+<p>Three mainstage productions each school year in the Quincy Jones Performing Arts Center — fall, winter, and spring musical — plus student-led showcases and clubs. Tickets are sold through <a href="https://gstage.booktix.com/" target="_blank" rel="noopener" style="font-weight:700;">gstage.booktix.com</a>.</p>
 </div>
 </div>
 <div class="gt-band">
 <div class="gt-wrap">
 {''.join(blocks)}
 </div>
-</div>"""
+</div>
+</div>
+</div>
+<!-- GT-EVOLVED-END -->"""
 
 
-def fetch_outlook_events() -> list[tuple[str, str, str, str]]:
-    """Return list of (iso_sort, date_label, time_label, summary, location) for 2026-27 events."""
+def fetch_outlook_events() -> list[tuple[str, str, str, str, str]]:
     req = urllib.request.Request(ICS_URL, headers={"User-Agent": "Mozilla/5.0"})
     txt = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", errors="ignore")
     unfolded = re.sub(r"\r?\n[ \t]", "", txt)
@@ -248,11 +293,10 @@ def fetch_outlook_events() -> list[tuple[str, str, str, str]]:
         if not m_dt or not m_sum:
             continue
         raw_dt = m_dt.group(1).strip()
-        if raw_dt < "20260901":  # 2026-27 school year only
+        if raw_dt < "20260901":
             continue
         summary = m_sum.group(1).strip().replace("\\,", ",").replace("\\;", ";")
         loc = (m_loc.group(1).strip().replace("\\,", ",").replace("\\;", ";") if m_loc else "")
-        # Shorten verbose address in location
         loc = re.sub(r"\s*\([^)]*United States\)", "", loc).strip()
         try:
             if "T" in raw_dt:
@@ -292,7 +336,10 @@ def render_calendar_body() -> str:
 <div>{badge}</div>
 </li>""")
 
-    return f"""<div class="gt-page-intro">
+    return f"""<!-- GT-EVOLVED-START -->
+<div class="gt-purple-canvas">
+<div class="gt-framed-panel">
+<div class="gt-page-intro">
 <div class="gt-wrap">
 <h1>Events &amp; Schedule</h1>
 <p>Upcoming auditions, performances, and theatre dates at Garfield High School. Events are synced from the Garfield Theatre Outlook calendar.</p>
@@ -309,7 +356,7 @@ def render_calendar_body() -> str:
 <div class="gt-event-group">
 <div class="gt-year-head">
 <h2>Upcoming · 2026–27 Season</h2>
-<span class="gt-year-sub">Spring Musical &amp; Student Programs</span>
+<span class="gt-year-sub">Winter Play, Spring Musical &amp; Student Programs</span>
 </div>
 <ul class="gt-event-list">
 <li class="gt-event-item">
@@ -317,6 +364,14 @@ def render_calendar_body() -> str:
 <div>
 <p class="gt-ev-title">Les Misérables — Spring Musical Auditions</p>
 <p class="gt-ev-detail">Quincy Jones Performing Arts Center · Open to all Garfield students. Sign up for a time slot and read the Info Packet at <a href="https://linktr.ee/garfieldtheatre" target="_blank" rel="noopener" style="color:#4B237A;font-weight:600;">linktr.ee/garfieldtheatre</a>.</p>
+</div>
+<div><span class="gt-ev-badge is-upcoming">Auditions</span></div>
+</li>
+<li class="gt-event-item">
+<div class="gt-ev-date">Jan 12–16, 2027<span class="gt-ev-time">Winter Play</span></div>
+<div>
+<p class="gt-ev-title">The Mysteries of Camp Evergreen</p>
+<p class="gt-ev-detail">Quincy Jones Performing Arts Center · Directed by Natalie Gress. Tickets at <a href="https://gstage.booktix.com/" target="_blank" rel="noopener" style="color:#4B237A;font-weight:600;">gstage.booktix.com</a>.</p>
 </div>
 <div><span class="gt-ev-badge is-upcoming">Upcoming</span></div>
 </li>
@@ -350,48 +405,56 @@ def render_calendar_body() -> str:
 </div>
 
 </div>
-</div>"""
+</div>
+</div>
+</div>
+<!-- GT-EVOLVED-END -->"""
 
 
-def replace_between_widgets(page_html: str, first_body_widget_cls: str, replacement: str) -> str:
-    m_start = re.search(rf'<div id="[^"]+" class="widget {re.escape(first_body_widget_cls)} ', page_html)
+def replace_body(page_html: str, first_body_widget_cls: str, replacement: str) -> str:
+    if "<!-- GT-EVOLVED-START -->" in page_html and "<!-- GT-EVOLVED-END -->" in page_html:
+        return re.sub(
+            r"<!-- GT-EVOLVED-START -->.*?<!-- GT-EVOLVED-END -->",
+            lambda _: replacement,
+            page_html,
+            flags=re.S,
+        )
+    # Also handle previous non-commented version (gt-page-intro .. widget-footer)
+    m_prev = re.search(r'<div class="gt-page-intro">', page_html)
     m_footer = re.search(r'<div id="[^"]+" class="widget widget-footer ', page_html)
+    if m_prev and m_footer:
+        return page_html[:m_prev.start()] + replacement + page_html[m_footer.start():]
+    m_start = re.search(rf'<div id="[^"]+" class="widget {re.escape(first_body_widget_cls)} ', page_html)
     if not m_start or not m_footer:
         raise RuntimeError(f"Could not find widget markers ({first_body_widget_cls} -> widget-footer)")
     return page_html[:m_start.start()] + replacement + page_html[m_footer.start():]
 
 
 def main() -> None:
-    # 1. Copy show artwork/photos into cloned assets/shows/
     shows_dir = CLONE / "assets" / "shows"
     shows_dir.mkdir(parents=True, exist_ok=True)
     for src_rel, dst_name in ASSET_COPIES:
         src = NEW_SITE / "media" / src_rel
         if src.exists():
             shutil.copy2(src, shows_dir / dst_name)
-        else:
-            print("WARN missing asset:", src)
 
-    # 2. Compute cache-busting hash for polish.css
     css_hash = hashlib.md5((CLONE / "assets" / "css" / "polish.css").read_bytes()).hexdigest()[:8]
     css_link = f'<link rel="stylesheet" href="{BP}/assets/css/polish.css?v={css_hash}">'
 
-    # 3. Replace body of /shows/index.html and /calendar/index.html
     shows_path = CLONE / "shows" / "index.html"
-    shows_html = shows_path.read_text(encoding="utf-8")
-    if 'class="gt-page-intro"' not in shows_html:
-        shows_html = replace_between_widgets(shows_html, "widget-content", render_shows_body())
-        shows_path.write_text(shows_html, encoding="utf-8")
-        print("Upgraded shows/index.html")
+    shows_path.write_text(
+        replace_body(shows_path.read_text(encoding="utf-8"), "widget-content", render_shows_body()),
+        encoding="utf-8",
+    )
+    print("Updated shows/index.html")
 
     cal_path = CLONE / "calendar" / "index.html"
-    cal_html = cal_path.read_text(encoding="utf-8")
-    if 'class="gt-page-intro"' not in cal_html:
-        cal_html = replace_between_widgets(cal_html, "widget-calendar", render_calendar_body())
-        cal_path.write_text(cal_html, encoding="utf-8")
-        print("Upgraded calendar/index.html")
+    cal_path.write_text(
+        replace_body(cal_path.read_text(encoding="utf-8"), "widget-calendar", render_calendar_body()),
+        encoding="utf-8",
+    )
+    print("Updated calendar/index.html")
 
-    # 4. Inject/update polish.css link in all 9 HTML pages
     for p in sorted(CLONE.rglob("*.html")):
         t = p.read_text(encoding="utf-8")
         t = re.sub(r'<link rel="stylesheet" href="[^"]*polish\.css[^"]*">', "", t)
