@@ -15,6 +15,45 @@
   --gt-body: "Source Sans Pro", "Cabin", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+/* ---------- Prevent top banner alt-text flash on load & center nav/buttons ---------- */
+[data-aid="HEADER_LOGO_RENDERED"],
+[data-aid="HEADER_LOGO_RENDERED"] a {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+[data-aid="HEADER_LOGO_IMAGE_RENDERED"],
+.widget-header img[src*="ws-b00e065b45"] {
+  color: transparent !important;
+  font-size: 0 !important;
+  min-height: 48px;
+}
+
+/* Center top banner navigation links cleanly site-wide */
+nav[data-ux="Nav"][data-aid="HEADER_NAV_RENDERED"] {
+  display: flex !important;
+  justify-content: center !important;
+  width: 100% !important;
+}
+nav[data-ux="Nav"][data-aid="HEADER_NAV_RENDERED"] > ul {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px 20px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  width: auto !important;
+}
+nav[data-ux="Nav"][data-aid="HEADER_NAV_RENDERED"] > ul > li {
+  margin: 0 !important;
+  padding: 4px 2px !important;
+  text-align: center !important;
+}
+
 /* ---------- Gentle site-wide padding, purple-panel border & button cleanup ---------- */
 section[data-ux="Section"] {
   padding-top: 40px !important;
@@ -36,9 +75,21 @@ a[data-ux="ButtonPrimary"],
 a[data-ux="ButtonSecondary"],
 a[data-ux="Button"],
 button[data-ux="ButtonPrimary"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
   border-radius: 3px !important;
   letter-spacing: 0.04em !important;
   transition: background-color .16s ease, border-color .16s ease, transform .14s ease, opacity .16s ease !important;
+}
+div[data-ux="Block"]:has(> a[data-ux^="Button"]) {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px !important;
+  text-align: center !important;
 }
 a[data-ux="ButtonPrimary"]:hover,
 a[data-ux="ButtonSecondary"]:hover,
@@ -79,6 +130,7 @@ img[data-ux="Image"] {
   color: #FFFFFF;
   border-bottom: 3px solid var(--gt-gold);
   padding: 36px 36px 34px;
+  text-align: center;
 }
 .gt-page-intro h1 {
   font-family: var(--gt-display);
@@ -93,7 +145,7 @@ img[data-ux="Image"] {
   font-size: 1.05rem;
   color: #E3DAF2;
   max-width: 48em;
-  margin: 0;
+  margin: 0 auto;
   line-height: 1.6;
 }
 .gt-page-intro a {
@@ -328,6 +380,7 @@ img[data-ux="Image"] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 14px;
   margin-top: 20px;
 }

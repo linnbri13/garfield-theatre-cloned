@@ -484,7 +484,8 @@ def main() -> None:
             shutil.copy2(src, shows_dir / dst_name)
 
     css_hash = hashlib.md5((CLONE / "assets" / "css" / "polish.css").read_bytes()).hexdigest()[:8]
-    css_link = f'<link rel="stylesheet" href="{BP}/assets/css/polish.css?v={css_hash}">'
+    preload_logo = f'<link rel="preload" as="image" href="{BP}/assets/img/ws-b00e065b45.png">'
+    css_link = f'{preload_logo}<link rel="stylesheet" href="{BP}/assets/css/polish.css?v={css_hash}">'
 
     shows_path = CLONE / "shows" / "index.html"
     shows_path.write_text(
@@ -502,10 +503,11 @@ def main() -> None:
 
     for p in sorted(CLONE.rglob("*.html")):
         t = p.read_text(encoding="utf-8")
+        t = re.sub(r'<link rel="preload" as="image" href="[^"]*ws-b00e065b45\.png">', "", t)
         t = re.sub(r'<link rel="stylesheet" href="[^"]*polish\.css[^"]*">', "", t)
         t = t.replace("</head>", css_link + "</head>", 1)
         p.write_text(t, encoding="utf-8")
-    print("Injected polish.css?v=" + css_hash + " across all 9 pages")
+    print("Injected preload + polish.css?v=" + css_hash + " across all 9 pages")
 
 
 if __name__ == "__main__":
