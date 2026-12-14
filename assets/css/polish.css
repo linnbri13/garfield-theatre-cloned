@@ -32,6 +32,12 @@
   min-height: 48px;
 }
 
+/* Hide GoDaddy's duplicate mobile-only header & hamburger bar (clean nav.gt-top-nav works on both desktop and mobile) */
+.widget-header div[data-ux="Block"]:has([data-aid="HAMBURGER_MENU_LINK"]):not(:has(nav.gt-top-nav)),
+[data-aid="HAMBURGER_MENU_LINK"] {
+  display: none !important;
+}
+
 /* Remove Create Account / Sign In / Membership controls completely */
 [data-aid^="MEMBERSHIP_"],
 [data-ux="UtilitiesMenu"],
