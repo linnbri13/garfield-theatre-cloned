@@ -17,7 +17,7 @@ from pathlib import Path
 
 CLONE = Path("/home/linnbri13/Documents/workspace/garfield-theatre-cloned")
 NEW_SITE = Path("/home/linnbri13/Documents/workspace/garfield-theatre")
-BP = "/garfield-theatre-cloned"
+BP = ""
 ICS_URL = "https://outlook.office365.com/owa/calendar/d8f858e473e84afaaf379754d468580f@garfieldstage.org/b46fe92880774a75ba31feab68eb0ec81605346851348215131/calendar.ics"
 
 ASSET_COPIES = [
