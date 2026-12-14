@@ -66,7 +66,6 @@ SCHOOL_YEARS = [
             "desc": "Garfield High School Theatre's 2026–27 Winter Play — public performances at the Quincy Jones Performing Arts Center.",
             "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
             "actions": [
-                ("Buy Tickets", "https://gstage.booktix.com/", "gt-btn-gold"),
                 ("Show Dates", f"{BP}/calendar/#camp-evergreen", "gt-btn-outline"),
             ],
         },
@@ -80,7 +79,6 @@ SCHOOL_YEARS = [
             "desc": "Set against the 1832 Paris uprising, following Jean Valjean and Inspector Javert in an epic story of redemption, justice, courage, and hope.",
             "meta": "Directed by Natalie Gress · Music Directed by Blake Saunders · Quincy Jones PAC",
             "actions": [
-                ("Buy Tickets", "https://gstage.booktix.com/", "gt-btn-gold"),
                 ("Show Times", f"{BP}/calendar/#les-miserables", "gt-btn-outline"),
             ],
         },
@@ -384,7 +382,6 @@ def render_calendar_body() -> str:
 <h1>Events &amp; Show Dates</h1>
 <p>Specific performance dates for each Garfield High School Theatre production, plus club and festival dates — synced from the Garfield Theatre Outlook calendar.</p>
 <div class="gt-events-actions">
-<a class="gt-btn gt-btn-gold" href="https://gstage.booktix.com/" target="_blank" rel="noopener">Buy Tickets (BookTix)</a>
 <a class="gt-btn gt-btn-outline" href="{esc(ICS_URL)}">Subscribe to Calendar (.ics)</a>
 </div>
 </div>
@@ -404,7 +401,6 @@ def render_calendar_body() -> str:
 <h3>The Mysteries of Camp Evergreen — Winter Play</h3>
 <p class="gt-show-schedule-meta">January 15–16, 2027 · Directed by Natalie Gress · Quincy Jones Performing Arts Center</p>
 </div>
-<a class="gt-btn gt-btn-gold" href="https://gstage.booktix.com/" target="_blank" rel="noopener">Buy Tickets</a>
 </div>
 <ul class="gt-event-list">{evergreen_rows}</ul>
 </div>
@@ -415,7 +411,6 @@ def render_calendar_body() -> str:
 <h3>Les Misérables — Spring Musical</h3>
 <p class="gt-show-schedule-meta">May 22–29 · Directed by Natalie Gress &amp; Music Directed by Blake Saunders · Quincy Jones PAC</p>
 </div>
-<a class="gt-btn gt-btn-gold" href="https://gstage.booktix.com/" target="_blank" rel="noopener">Buy Tickets</a>
 </div>
 <ul class="gt-event-list">{lesmis_rows}</ul>
 </div>
