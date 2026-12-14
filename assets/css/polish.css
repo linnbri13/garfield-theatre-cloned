@@ -32,18 +32,39 @@
   min-height: 48px;
 }
 
+/* Remove Create Account / Sign In / Membership controls completely */
+[data-aid^="MEMBERSHIP_"],
+[data-ux="UtilitiesMenu"],
+[data-aid="NAV_MORE"],
+a[href*="/m/login"],
+a[href*="/m/create-account"],
+a[href*="/m/reset"] {
+  display: none !important;
+}
+
 /* Center top banner navigation links cleanly site-wide */
+.widget-header [data-ux="Block"]:has(nav[data-ux="Nav"][data-aid="HEADER_NAV_RENDERED"]) {
+  display: flex !important;
+  justify-content: center !important;
+  flex: 1 1 100% !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
 nav[data-ux="Nav"][data-aid="HEADER_NAV_RENDERED"] {
   display: flex !important;
   justify-content: center !important;
   width: 100% !important;
+  max-width: 100% !important;
 }
 nav[data-ux="Nav"][data-aid="HEADER_NAV_RENDERED"] > ul {
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
   flex-wrap: wrap !important;
-  gap: 6px 20px !important;
+  gap: 8px 24px !important;
   margin: 0 auto !important;
   padding: 0 !important;
   width: auto !important;

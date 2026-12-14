@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Apply Phase-1 gradual improvements to garfield-theatre-cloned:
-  1. Inject gentle polish.css into all 9 cloned pages.
-  2. Upgrade /shows/index.html inside a purple-framed stage panel with oversized
-     school-year cards (Fall -> Winter -> Spring), clear dates on every card,
-     and all 2026-27 shows including The Mysteries of Camp Evergreen.
-  3. Replace /calendar/index.html with a purple-framed Events List populated
-     from Garfield's live Outlook/SharePoint ICS feed + upcoming 2026-27 dates.
+"""Apply gradual improvements to garfield-theatre-cloned:
+  - Move old Home -> /about-stage/ ("About STaGe"), removing Winter Play section.
+  - Make Shows the new landing page (/) AND keep /shows/ synced identically.
+  - Order Shows: 2026-27 Current Year -> Student-Led Programs -> Previous Years.
+  - Remove Create Account / Sign In button and center all nav links cleanly.
+  - Camp Evergreen public dates: Jan 15-16, 2027 only (zero Jan 12-14 mentions).
+  - Les Misérables auditions over; real May 22-29 performance schedule.
 """
 import hashlib
 import html
@@ -34,13 +34,13 @@ ASSET_COPIES = [
     ("photos/dramatic-paws/dramatic-paws-01.jpg", "dramatic-paws.jpg"),
 ]
 
-# Official 2026-27 posters already mirrored from garfieldstage.org
 CLONE_POSTERS = {
     "ride-the-cyclone": f"{BP}/assets/img/ws-055ae8cbd2.png",
     "camp-evergreen": f"{BP}/assets/img/ws-c05aa27fca.png",
     "les-miserables": f"{BP}/assets/img/ws-c615282f95.png",
 }
 
+# Ordered: Current Year -> Student-Led Programs -> Previous Years
 SCHOOL_YEARS = [
     ("2026–27 School Year", "featured", "Fall Musical · Winter Play · Spring Musical", [
         {
@@ -59,11 +59,11 @@ SCHOOL_YEARS = [
         {
             "kicker": "Winter Play",
             "title": "The Mysteries of Camp Evergreen",
-            "date": "January 12–16, 2027",
+            "date": "January 15–16, 2027",
             "upcoming": True,
             "img_url": CLONE_POSTERS["camp-evergreen"],
             "mode": "is-art",
-            "desc": "Garfield High School Theatre's 2026–27 Winter Play on stage at the Quincy Jones Performing Arts Center.",
+            "desc": "Garfield High School Theatre's 2026–27 Winter Play — public performances at the Quincy Jones Performing Arts Center.",
             "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
             "actions": [
                 ("Buy Tickets", "https://gstage.booktix.com/", "gt-btn-gold"),
@@ -73,16 +73,45 @@ SCHOOL_YEARS = [
         {
             "kicker": "Spring Musical",
             "title": "Les Misérables",
-            "date": "Spring 2027 · Auditions Open",
+            "date": "May 22–29 · Opens Fri May 22 at 7 PM",
             "upcoming": True,
             "img_url": CLONE_POSTERS["les-miserables"],
             "mode": "is-art",
             "desc": "Set against the 1832 Paris uprising, following Jean Valjean and Inspector Javert in an epic story of redemption, justice, courage, and hope.",
-            "meta": "Directed by Natalie Gress · Music Directed by Blake Saunders",
+            "meta": "Directed by Natalie Gress · Music Directed by Blake Saunders · Quincy Jones PAC",
             "actions": [
-                ("Audition Sign-Up & Packet", "https://linktr.ee/garfieldtheatre", "gt-btn-gold"),
-                ("Audition Form", "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WNEx1HRgMkiHg1Hqb23SJ61RDDwdwpdFlHhR69XGB9ZURElTMkZXTDBXQktHTE85VEc0RUg4NVFIQi4u", "gt-btn-outline"),
+                ("Buy Tickets", "https://gstage.booktix.com/", "gt-btn-gold"),
+                ("Show Times", f"{BP}/calendar/#les-miserables", "gt-btn-outline"),
             ],
+        },
+    ]),
+    ("Student-Led Programs", "archive", "Open to all Garfield students — no experience required", [
+        {
+            "kicker": "Student Showcase",
+            "title": "Dramatic Paws",
+            "date": "3+ Showcases Each Year",
+            "img": "dramatic-paws.jpg",
+            "mode": "is-photo",
+            "desc": "Students direct, stage manage, design, and produce showcases of student-created theatre, improv, video, music, and spoken word.",
+            "meta": "Run by Garfield Thespians — Troupe #5419",
+        },
+        {
+            "kicker": "Freshman Festival",
+            "title": "5 Plays, 5 Days",
+            "date": "Annual Freshman Festival",
+            "img": "",
+            "mode": "plate",
+            "desc": "Five days from script selection to performance — one-act plays designed specifically for freshmen getting started in theatre at Garfield.",
+            "meta": "Open to incoming & current freshmen",
+        },
+        {
+            "kicker": "Weekly Club",
+            "title": "Improv Club",
+            "date": "Fridays · After School",
+            "img": "",
+            "mode": "plate",
+            "desc": "Meets every Friday in the blackbox theatre (Q120), guided by local improviser and teaching artist Ben Lidgus.",
+            "meta": "Blackbox Theatre (Q120) · Performs at Dramatic Paws & Hogan Cup",
         },
     ]),
     ("2025–26 School Year", "archive", "Fall Play · Winter Play · Spring Musical", [
@@ -98,10 +127,10 @@ SCHOOL_YEARS = [
         {
             "kicker": "Winter Play",
             "title": "James and the Giant Peach",
-            "date": "January 13–17, 2026",
+            "date": "January 16–17, 2026",
             "img": "james-and-the-giant-peach.jpg",
             "mode": "is-art",
-            "desc": "Roald Dahl's children's classic performed for elementary school audiences and public weekend performances.",
+            "desc": "Roald Dahl's children's classic staged for elementary school audiences with public weekend performances.",
             "meta": "Quincy Jones Performing Arts Center · ASL interpretation",
         },
         {
@@ -183,35 +212,6 @@ SCHOOL_YEARS = [
             "meta": "Directed by Natalie Gress · Quincy Jones PAC",
         },
     ]),
-    ("Student-Led Programs", "archive", "Open to all Garfield students — no experience required", [
-        {
-            "kicker": "Student Showcase",
-            "title": "Dramatic Paws",
-            "date": "3+ Showcases Each Year",
-            "img": "dramatic-paws.jpg",
-            "mode": "is-photo",
-            "desc": "Students direct, stage manage, design, and produce showcases of student-created theatre, improv, video, music, and spoken word.",
-            "meta": "Run by Garfield Thespians — Troupe #5419",
-        },
-        {
-            "kicker": "Freshman Festival",
-            "title": "5 Plays, 5 Days",
-            "date": "Annual Freshman Festival",
-            "img": "",
-            "mode": "plate",
-            "desc": "Five days from script selection to performance — one-act plays designed specifically for freshmen getting started in theatre at Garfield.",
-            "meta": "Open to incoming & current freshmen",
-        },
-        {
-            "kicker": "Weekly Club",
-            "title": "Improv Club",
-            "date": "Fridays · After School",
-            "img": "",
-            "mode": "plate",
-            "desc": "Meets every Friday in the blackbox theatre (Q120), guided by local improviser and teaching artist Ben Lidgus.",
-            "meta": "Blackbox Theatre (Q120) · Performs at Dramatic Paws & Hogan Cup",
-        },
-    ]),
 ]
 
 
@@ -267,8 +267,8 @@ def render_shows_body() -> str:
 <div class="gt-framed-panel">
 <div class="gt-page-intro">
 <div class="gt-wrap">
-<h1>Shows &amp; Productions</h1>
-<p>Three mainstage productions each school year in the Quincy Jones Performing Arts Center — fall, winter, and spring musical — plus student-led showcases and clubs. Tickets are sold through <a href="https://gstage.booktix.com/" target="_blank" rel="noopener" style="font-weight:700;">gstage.booktix.com</a>.</p>
+<h1>Garfield High School Theatre — Shows</h1>
+<p>Three mainstage productions each school year in the Quincy Jones Performing Arts Center, plus student-led showcases and clubs. Tickets are sold through <a href="https://gstage.booktix.com/" target="_blank" rel="noopener" style="font-weight:700;">gstage.booktix.com</a>.</p>
 </div>
 </div>
 <div class="gt-band">
@@ -343,36 +343,33 @@ def _render_event_row(d_lbl: str, t_lbl: str, title: str, detail: str, badge_htm
 def render_calendar_body() -> str:
     ics_events = fetch_outlook_events()
     cyclone_events = [e for e in ics_events if "ride the cyclone" in e[3].lower()]
-    evergreen_events = [e for e in ics_events if "evergreen" in e[3].lower()]
-    lesmis_events = [e for e in ics_events if "mis" in e[3].lower()]
     other_events = [
         e for e in ics_events
-        if e not in cyclone_events and e not in evergreen_events and e not in lesmis_events
+        if e not in cyclone_events and "evergreen" not in e[3].lower() and "mis" not in e[3].lower()
     ]
 
-    # Build Camp Evergreen per-show date rows (use live Outlook ICS if added, else Jan 12-16 dates)
-    if evergreen_events:
-        evergreen_rows = "".join(
-            _render_event_row(d_lbl, t_lbl, summary, esc(loc), _event_badge(summary, upcoming=True))
-            for _, d_lbl, t_lbl, summary, loc in evergreen_events
-        )
-    else:
-        evergreen_dates = [
-            ("Tue, Jan 12, 2027", "Time TBA", "The Mysteries of Camp Evergreen", "Quincy Jones Performing Arts Center", '<span class="gt-ev-badge is-upcoming">Winter Play</span>'),
-            ("Wed, Jan 13, 2027", "Time TBA", "The Mysteries of Camp Evergreen", "Quincy Jones Performing Arts Center", ""),
-            ("Thu, Jan 14, 2027", "Time TBA", "The Mysteries of Camp Evergreen", "Quincy Jones Performing Arts Center", ""),
-            ("Fri, Jan 15, 2027", "Time TBA", "The Mysteries of Camp Evergreen", "Quincy Jones Performing Arts Center", ""),
-            ("Sat, Jan 16, 2027", "Time TBA", "The Mysteries of Camp Evergreen", "Quincy Jones Performing Arts Center", '<span class="gt-ev-badge is-upcoming">Final Day</span>'),
-        ]
-        evergreen_rows = "".join(_render_event_row(*r) for r in evergreen_dates)
+    # Winter Play public performances ONLY (Jan 15-16, 2027 — Jan 12-14 are not open to the public)
+    evergreen_dates = [
+        ("Fri, Jan 15, 2027", "Evening · Time TBA", "The Mysteries of Camp Evergreen — Public Performance", "Quincy Jones Performing Arts Center", '<span class="gt-ev-badge is-upcoming">Public Show</span>'),
+        ("Sat, Jan 16, 2027", "Time TBA", "The Mysteries of Camp Evergreen — Closing Performance", "Quincy Jones Performing Arts Center", '<span class="gt-ev-badge is-upcoming">Closing</span>'),
+    ]
+    evergreen_rows = "".join(_render_event_row(*r) for r in evergreen_dates)
 
-    # Build Ride the Cyclone per-show date rows from live Outlook ICS
+    # Les Misérables real performance schedule (opens Fri May 22 at 7pm, closes May 29 at 7pm, Thu PWYC, both Saturdays 2pm matinée)
+    lesmis_dates = [
+        ("Fri, May 22", "7:00 PM", "Les Misérables — Opening Night", "Quincy Jones Performing Arts Center", '<span class="gt-ev-badge is-upcoming">Opening Night</span>'),
+        ("Sat, May 23", "2:00 PM", "Les Misérables — Saturday Matinée", "Quincy Jones Performing Arts Center", '<span class="gt-ev-badge is-upcoming">Matinée</span>'),
+        ("Sat, May 23", "7:00 PM", "Les Misérables — Evening Performance", "Quincy Jones Performing Arts Center", ""),
+        ("Thu, May 28", "7:00 PM", "Les Misérables — Pay What You Can", "Quincy Jones Performing Arts Center", '<span class="gt-ev-badge is-upcoming">Pay What You Can</span>'),
+        ("Sat, May 29", "2:00 PM", "Les Misérables — Saturday Matinée", "Quincy Jones Performing Arts Center", '<span class="gt-ev-badge is-upcoming">Matinée</span>'),
+        ("Sat, May 29", "7:00 PM", "Les Misérables — Closing Night", "Quincy Jones Performing Arts Center", '<span class="gt-ev-badge is-upcoming">Closing Night</span>'),
+    ]
+    lesmis_rows = "".join(_render_event_row(*r) for r in lesmis_dates)
+
     cyclone_rows = "".join(
         _render_event_row(d_lbl, t_lbl, summary, esc(loc), _event_badge(summary))
         for _, d_lbl, t_lbl, summary, loc in cyclone_events
     )
-
-    # Other 2026-27 theatre events (Tech Week, Hogan Cup, etc.)
     other_rows = "".join(
         _render_event_row(d_lbl, t_lbl, summary, esc(loc), _event_badge(summary))
         for _, d_lbl, t_lbl, summary, loc in other_events
@@ -384,11 +381,10 @@ def render_calendar_body() -> str:
 <div class="gt-page-intro">
 <div class="gt-wrap">
 <h1>Events &amp; Show Dates</h1>
-<p>Specific performance dates for each Garfield High School Theatre production, plus auditions and club dates — synced from the Garfield Theatre Outlook calendar.</p>
+<p>Specific performance dates for each Garfield High School Theatre production, plus club and festival dates — synced from the Garfield Theatre Outlook calendar.</p>
 <div class="gt-events-actions">
-<a class="gt-btn gt-btn-gold" href="https://linktr.ee/garfieldtheatre" target="_blank" rel="noopener">Les Misérables Auditions &amp; Sign-Up</a>
+<a class="gt-btn gt-btn-gold" href="https://gstage.booktix.com/" target="_blank" rel="noopener">Buy Tickets (BookTix)</a>
 <a class="gt-btn gt-btn-outline" href="{esc(ICS_URL)}">Subscribe to Calendar (.ics)</a>
-<a class="gt-btn gt-btn-outline" href="https://gstage.booktix.com/" target="_blank" rel="noopener">Box Office (BookTix)</a>
 </div>
 </div>
 </div>
@@ -398,14 +394,14 @@ def render_calendar_body() -> str:
 <div class="gt-event-group">
 <div class="gt-year-head">
 <h2>Upcoming Productions · 2026–27</h2>
-<span class="gt-year-sub">Per-show performance &amp; audition schedules</span>
+<span class="gt-year-sub">Public performance schedules</span>
 </div>
 
 <div class="gt-show-schedule" id="camp-evergreen">
 <div class="gt-show-schedule-head">
 <div>
 <h3>The Mysteries of Camp Evergreen — Winter Play</h3>
-<p class="gt-show-schedule-meta">January 12–16, 2027 · Directed by Natalie Gress · Quincy Jones Performing Arts Center</p>
+<p class="gt-show-schedule-meta">January 15–16, 2027 · Directed by Natalie Gress · Quincy Jones Performing Arts Center</p>
 </div>
 <a class="gt-btn gt-btn-gold" href="https://gstage.booktix.com/" target="_blank" rel="noopener">Buy Tickets</a>
 </div>
@@ -416,14 +412,11 @@ def render_calendar_body() -> str:
 <div class="gt-show-schedule-head">
 <div>
 <h3>Les Misérables — Spring Musical</h3>
-<p class="gt-show-schedule-meta">Spring 2027 · Directed by Natalie Gress &amp; Music Directed by Blake Saunders</p>
+<p class="gt-show-schedule-meta">May 22–29 · Directed by Natalie Gress &amp; Music Directed by Blake Saunders · Quincy Jones PAC</p>
 </div>
-<a class="gt-btn gt-btn-gold" href="https://linktr.ee/garfieldtheatre" target="_blank" rel="noopener">Audition Sign-Up</a>
+<a class="gt-btn gt-btn-gold" href="https://gstage.booktix.com/" target="_blank" rel="noopener">Buy Tickets</a>
 </div>
-<ul class="gt-event-list">
-{_render_event_row("Auditions Open", "Sign up on Linktree", "Les Misérables — Cast Auditions &amp; Crew Applications", 'Open to all Garfield students. Read the Info Packet &amp; sign up at <a href="https://linktr.ee/garfieldtheatre" target="_blank" rel="noopener" style="color:#4B237A;font-weight:600;">linktr.ee/garfieldtheatre</a>.', '<span class="gt-ev-badge is-upcoming">Auditions</span>')}
-{_render_event_row("Spring 2027", "Show dates TBA", "Les Misérables — Mainstage Performances", "Quincy Jones Performing Arts Center · Individual show nights &amp; matinées will appear here as soon as they are posted.", '<span class="gt-ev-badge is-upcoming">Spring Musical</span>')}
-</ul>
+<ul class="gt-event-list">{lesmis_rows}</ul>
 </div>
 </div>
 
@@ -464,15 +457,29 @@ def replace_body(page_html: str, first_body_widget_cls: str, replacement: str) -
             page_html,
             flags=re.S,
         )
-    # Also handle previous non-commented version (gt-page-intro .. widget-footer)
-    m_prev = re.search(r'<div class="gt-page-intro">', page_html)
     m_footer = re.search(r'<div id="[^"]+" class="widget widget-footer ', page_html)
-    if m_prev and m_footer:
-        return page_html[:m_prev.start()] + replacement + page_html[m_footer.start():]
     m_start = re.search(rf'<div id="[^"]+" class="widget {re.escape(first_body_widget_cls)} ', page_html)
     if not m_start or not m_footer:
         raise RuntimeError(f"Could not find widget markers ({first_body_widget_cls} -> widget-footer)")
     return page_html[:m_start.start()] + replacement + page_html[m_footer.start():]
+
+
+def update_nav_links(page_html: str) -> str:
+    """Rename 'Home' -> 'Shows' (pointing to /) and 'Shows' -> 'About STaGe' (pointing to /about-stage/)."""
+    # Replace Shows nav link first so it doesn't collide with newly renamed Home->Shows
+    page_html = re.sub(
+        rf'(<a\b[^>]*href="{re.escape(BP)}/shows/"[^>]*>)Shows(</a>)',
+        rf'\1About STaGe\2',
+        page_html,
+    )
+    page_html = page_html.replace(f'href="{BP}/shows/"', f'href="{BP}/about-stage/"')
+    # Now rename Home -> Shows (keeping href="/garfield-theatre-cloned/")
+    page_html = re.sub(
+        rf'(<a\b[^>]*href="{re.escape(BP)}/"[^>]*>)Home(</a>)',
+        rf'\1Shows\2',
+        page_html,
+    )
+    return page_html
 
 
 def main() -> None:
@@ -483,17 +490,31 @@ def main() -> None:
         if src.exists():
             shutil.copy2(src, shows_dir / dst_name)
 
-    css_hash = hashlib.md5((CLONE / "assets" / "css" / "polish.css").read_bytes()).hexdigest()[:8]
-    preload_logo = f'<link rel="preload" as="image" href="{BP}/assets/img/ws-b00e065b45.png">'
-    css_link = f'{preload_logo}<link rel="stylesheet" href="{BP}/assets/css/polish.css?v={css_hash}">'
+    # 1. Create /about-stage/index.html from the original Home page (only if not yet created)
+    about_path = CLONE / "about-stage" / "index.html"
+    index_path = CLONE / "index.html"
+    if not about_path.exists():
+        orig_home = index_path.read_text(encoding="utf-8")
+        # Remove widget-buttons ("Upcoming Performance") and widget-flex ("Winter musical: Camp Evergreen")
+        m_btn = re.search(r'<div id="[^"]+" class="widget widget-buttons ', orig_home)
+        m_footer = re.search(r'<div id="[^"]+" class="widget widget-footer ', orig_home)
+        if m_btn and m_footer:
+            orig_home = orig_home[:m_btn.start()] + orig_home[m_footer.start():]
+        orig_home = re.sub(r"<title>[^<]*</title>", "<title>About STaGe | Garfield STAGE</title>", orig_home, count=1)
+        about_path.parent.mkdir(parents=True, exist_ok=True)
+        about_path.write_text(orig_home, encoding="utf-8")
+        print("Created about-stage/index.html (Winter Play removed)")
 
+    # 2. Build Shows body and write to BOTH /shows/index.html and /index.html (new landing page)
+    shows_body = render_shows_body()
     shows_path = CLONE / "shows" / "index.html"
-    shows_path.write_text(
-        replace_body(shows_path.read_text(encoding="utf-8"), "widget-content", render_shows_body()),
-        encoding="utf-8",
-    )
-    print("Updated shows/index.html")
+    shows_html = replace_body(shows_path.read_text(encoding="utf-8"), "widget-content", shows_body)
+    shows_html = re.sub(r"<title>[^<]*</title>", "<title>Garfield High School Theatre — Shows</title>", shows_html, count=1)
+    shows_path.write_text(shows_html, encoding="utf-8")
+    index_path.write_text(shows_html, encoding="utf-8")
+    print("Updated index.html (new Shows landing page) and shows/index.html")
 
+    # 3. Update /calendar/index.html
     cal_path = CLONE / "calendar" / "index.html"
     cal_path.write_text(
         replace_body(cal_path.read_text(encoding="utf-8"), "widget-calendar", render_calendar_body()),
@@ -501,13 +522,19 @@ def main() -> None:
     )
     print("Updated calendar/index.html")
 
+    # 4. Update nav links & inject preload + cache-busted polish.css across ALL pages
+    css_hash = hashlib.md5((CLONE / "assets" / "css" / "polish.css").read_bytes()).hexdigest()[:8]
+    preload_logo = f'<link rel="preload" as="image" href="{BP}/assets/img/ws-b00e065b45.png">'
+    css_link = f'{preload_logo}<link rel="stylesheet" href="{BP}/assets/css/polish.css?v={css_hash}">'
+
     for p in sorted(CLONE.rglob("*.html")):
         t = p.read_text(encoding="utf-8")
+        t = update_nav_links(t)
         t = re.sub(r'<link rel="preload" as="image" href="[^"]*ws-b00e065b45\.png">', "", t)
         t = re.sub(r'<link rel="stylesheet" href="[^"]*polish\.css[^"]*">', "", t)
         t = t.replace("</head>", css_link + "</head>", 1)
         p.write_text(t, encoding="utf-8")
-    print("Injected preload + polish.css?v=" + css_hash + " across all 9 pages")
+    print("Updated nav + polish.css?v=" + css_hash + " across all pages")
 
 
 if __name__ == "__main__":
