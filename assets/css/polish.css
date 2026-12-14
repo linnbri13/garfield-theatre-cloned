@@ -525,10 +525,34 @@ img[data-ux="Image"] {
   border-bottom: none;
 }
 
+/* Garfield Thespians banner: give the 2560x1707 stage photo generous un-squished height */
+#afc4f2c4-aff7-4e3d-882c-5a250860e2bf [data-ux="Background"],
+#afc4f2c4-aff7-4e3d-882c-5a250860e2bf section[data-ux="Section"] {
+  min-height: 460px !important;
+  background-size: cover !important;
+  background-position: center 30% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#afc4f2c4-aff7-4e3d-882c-5a250860e2bf [data-ux="CardBannerButton"] {
+  display: none !important;
+}
+.gt-its-cta {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 @media (max-width: 960px) {
   .gt-grid-featured { grid-template-columns: 1fr; }
 }
 @media (max-width: 820px) {
+  #afc4f2c4-aff7-4e3d-882c-5a250860e2bf [data-ux="Background"],
+  #afc4f2c4-aff7-4e3d-882c-5a250860e2bf section[data-ux="Section"] {
+    min-height: 280px !important;
+  }
   .gt-purple-canvas { padding: 20px 12px 36px; }
   .gt-page-intro { padding: 26px 20px 24px; }
   .gt-band { padding: 26px 20px 34px; }

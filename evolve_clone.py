@@ -546,6 +546,34 @@ def main() -> None:
     )
     print("Updated calendar/index.html")
 
+    # 3b. Update /garfield-thespians/index.html: remove banner Linktree button, add clean Linktree button under International Thespian Society
+    thesp_path = CLONE / "garfield-thespians" / "index.html"
+    thesp_html = thesp_path.read_text(encoding="utf-8")
+    # Remove the Linktree CardBannerButton from the top banner
+    thesp_html = re.sub(
+        r'<a\b[^>]*data-ux="CardBannerButton"[^>]*linktr\.ee[^>]*>.*?</a>',
+        "",
+        thesp_html,
+        flags=re.S | re.I,
+    )
+    # Insert clean Linktree button right after the International Thespian Society text block
+    its_cta = (
+        '<div class="gt-its-cta">'
+        '<a class="gt-btn gt-btn-gold" href="https://linktr.ee/garfieldtheatre" target="_blank" rel="noopener">'
+        'Garfield Theatre Linktree &amp; Sign-Ups</a>'
+        '</div>'
+    )
+    if 'class="gt-its-cta"' not in thesp_html:
+        thesp_html = re.sub(
+            r'(data-aid="CONTENT_DESCRIPTION1_RENDERED"[^>]*>.*?</div>)',
+            r'\1' + its_cta,
+            thesp_html,
+            count=1,
+            flags=re.S,
+        )
+    thesp_path.write_text(thesp_html, encoding="utf-8")
+    print("Updated garfield-thespians/index.html (un-squished banner + Linktree under ITS)")
+
     # 4. Replace nav cleanly with exact active state + inject preload & polish.css across ALL pages
     css_hash = hashlib.md5((CLONE / "assets" / "css" / "polish.css").read_bytes()).hexdigest()[:8]
     preload_logo = f'<link rel="preload" as="image" href="{BP}/assets/img/ws-b00e065b45.png">'
