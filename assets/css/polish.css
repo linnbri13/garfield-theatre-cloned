@@ -60,9 +60,9 @@ a[href*="/m/reset"] {
 nav.gt-top-nav {
   display: block !important;
   width: 100% !important;
-  margin: 12px auto 0 !important;
-  padding: 14px 16px 4px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.28) !important;
+  margin: 8px auto 0 !important;
+  padding: 10px 16px 4px !important;
+  border-top: none !important;
   text-align: center !important;
 }
 nav.gt-top-nav ul {
@@ -101,19 +101,10 @@ nav.gt-top-nav a.is-active {
   border-bottom-color: var(--gt-gold) !important;
 }
 
-/* ---------- Gentle site-wide padding, purple-panel border & button cleanup ---------- */
+/* ---------- Gentle site-wide padding & button cleanup ---------- */
 section[data-ux="Section"] {
   padding-top: 40px !important;
   padding-bottom: 40px !important;
-}
-section[data-ux="Section"] > div[data-ux="Container"] {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  padding-top: 24px;
-}
-.widget-header section[data-ux="Section"] > div[data-ux="Container"],
-.widget-footer section[data-ux="Section"] > div[data-ux="Container"] {
-  border-top: none;
-  padding-top: 0;
 }
 [data-ux="Container"] p {
   line-height: 1.65;
