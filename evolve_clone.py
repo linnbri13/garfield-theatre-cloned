@@ -37,7 +37,7 @@ ASSET_COPIES = [
 CLONE_POSTERS = {
     "ride-the-cyclone": f"{BP}/assets/img/ws-055ae8cbd2.png",
     "camp-evergreen": f"{BP}/assets/img/ws-c05aa27fca.png",
-    "les-miserables": f"{BP}/assets/img/ws-c615282f95.png",
+    "les-miserables": f"{BP}/assets/shows/les-miserables.jpg",
 }
 
 # Ordered: Current Year -> Student-Led Programs -> Previous Years
