@@ -42,37 +42,57 @@ a[href*="/m/reset"] {
   display: none !important;
 }
 
-/* Center top banner navigation links cleanly site-wide */
-.widget-header [data-ux="Block"]:has(nav[data-ux="Nav"][data-aid="HEADER_NAV_RENDERED"]) {
-  display: flex !important;
-  justify-content: center !important;
+/* Clean, centered top navigation bar with divider line underneath the Garfield Theatre banner */
+.widget-header [data-ux="Block"]:has(nav.gt-top-nav) {
+  display: block !important;
   flex: 1 1 100% !important;
   max-width: 100% !important;
   width: 100% !important;
   margin: 0 auto !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+  padding: 0 !important;
 }
-nav[data-ux="Nav"][data-aid="HEADER_NAV_RENDERED"] {
-  display: flex !important;
-  justify-content: center !important;
+nav.gt-top-nav {
+  display: block !important;
   width: 100% !important;
-  max-width: 100% !important;
+  margin: 12px auto 0 !important;
+  padding: 14px 16px 4px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.28) !important;
+  text-align: center !important;
 }
-nav[data-ux="Nav"][data-aid="HEADER_NAV_RENDERED"] > ul {
+nav.gt-top-nav ul {
+  list-style: none !important;
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
   flex-wrap: wrap !important;
-  gap: 8px 24px !important;
+  gap: 8px 26px !important;
   margin: 0 auto !important;
   padding: 0 !important;
-  width: auto !important;
 }
-nav[data-ux="Nav"][data-aid="HEADER_NAV_RENDERED"] > ul > li {
+nav.gt-top-nav li {
   margin: 0 !important;
-  padding: 4px 2px !important;
-  text-align: center !important;
+  padding: 0 !important;
+}
+nav.gt-top-nav a {
+  display: inline-block !important;
+  font-family: var(--gt-body) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  text-decoration: none !important;
+  padding: 6px 2px !important;
+  border-bottom: 2px solid transparent !important;
+  transition: color .15s ease, border-color .15s ease !important;
+}
+nav.gt-top-nav a:hover {
+  color: #FFFFFF !important;
+  border-bottom-color: rgba(255, 255, 255, 0.55) !important;
+}
+nav.gt-top-nav a.is-active {
+  color: #FFFFFF !important;
+  border-bottom-color: var(--gt-gold) !important;
 }
 
 /* ---------- Gentle site-wide padding, purple-panel border & button cleanup ---------- */

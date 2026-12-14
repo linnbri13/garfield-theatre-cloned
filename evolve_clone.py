@@ -464,16 +464,39 @@ def replace_body(page_html: str, first_body_widget_cls: str, replacement: str) -
     return page_html[:m_start.start()] + replacement + page_html[m_footer.start():]
 
 
-def update_nav_links(page_html: str) -> str:
-    """Rename 'Home' -> 'Shows' (pointing to /) and 'Shows' -> 'About STaGe' (pointing to /about-stage/)."""
-    # Replace Shows nav link first so it doesn't collide with newly renamed Home->Shows
+NAV_ITEMS = [
+    ("shows", "Shows", f"{BP}/"),
+    ("about-stage", "About STaGe", f"{BP}/about-stage/"),
+    ("garfield-thespians", "Garfield Thespians", f"{BP}/garfield-thespians/"),
+    ("calendar", "Calendar", f"{BP}/calendar/"),
+    ("donate", "Donate", f"{BP}/donate/"),
+    ("volunteer-1", "Volunteer", f"{BP}/volunteer-1/"),
+    ("playbill-ads", "Playbill Ads", f"{BP}/playbill-ads/"),
+]
+
+
+def render_clean_nav(active_key: str) -> str:
+    lis = []
+    for key, label, href in NAV_ITEMS:
+        cls = ' class="is-active"' if key == active_key else ""
+        lis.append(f'<li><a href="{esc(href)}"{cls}>{esc(label)}</a></li>')
+    return f'<nav class="gt-top-nav" aria-label="Primary navigation"><ul>{"".join(lis)}</ul></nav>'
+
+
+def replace_nav_cleanly(page_html: str, active_key: str) -> str:
+    """Replace GoDaddy's duplicated desktop <nav> with a single clean centered nav bar."""
+    clean = render_clean_nav(active_key)
+    if '<nav class="gt-top-nav"' in page_html:
+        page_html = re.sub(r'<nav class="gt-top-nav"[^>]*>.*?</nav>', lambda _: clean, page_html, count=1, flags=re.S)
+    else:
+        page_html = re.sub(r'<nav\b[^>]*data-aid="HEADER_NAV_RENDERED"[^>]*>.*?</nav>', lambda _: clean, page_html, count=1, flags=re.S)
+    # Also fix mobile drawer links if present
     page_html = re.sub(
         rf'(<a\b[^>]*href="{re.escape(BP)}/shows/"[^>]*>)Shows(</a>)',
         rf'\1About STaGe\2',
         page_html,
     )
     page_html = page_html.replace(f'href="{BP}/shows/"', f'href="{BP}/about-stage/"')
-    # Now rename Home -> Shows (keeping href="/garfield-theatre-cloned/")
     page_html = re.sub(
         rf'(<a\b[^>]*href="{re.escape(BP)}/"[^>]*>)Home(</a>)',
         rf'\1Shows\2',
@@ -505,14 +528,19 @@ def main() -> None:
         about_path.write_text(orig_home, encoding="utf-8")
         print("Created about-stage/index.html (Winter Play removed)")
 
-    # 2. Build Shows body and write to BOTH /shows/index.html and /index.html (new landing page)
+    # 2. Build Shows body: use about-stage's full Home header (with Garfield Theatre banner + stage photo!) on index.html
     shows_body = render_shows_body()
+    about_html = about_path.read_text(encoding="utf-8")
+    # Put Shows body directly into the Home header shell for index.html
+    home_shows_html = replace_body(about_html, "widget-content", shows_body)
+    home_shows_html = re.sub(r"<title>[^<]*</title>", "<title>Garfield High School Theatre — Shows</title>", home_shows_html, count=1)
+    index_path.write_text(home_shows_html, encoding="utf-8")
+
     shows_path = CLONE / "shows" / "index.html"
     shows_html = replace_body(shows_path.read_text(encoding="utf-8"), "widget-content", shows_body)
     shows_html = re.sub(r"<title>[^<]*</title>", "<title>Garfield High School Theatre — Shows</title>", shows_html, count=1)
     shows_path.write_text(shows_html, encoding="utf-8")
-    index_path.write_text(shows_html, encoding="utf-8")
-    print("Updated index.html (new Shows landing page) and shows/index.html")
+    print("Updated index.html (with full Home hero banner + Shows) and shows/index.html")
 
     # 3. Update /calendar/index.html
     cal_path = CLONE / "calendar" / "index.html"
@@ -522,19 +550,21 @@ def main() -> None:
     )
     print("Updated calendar/index.html")
 
-    # 4. Update nav links & inject preload + cache-busted polish.css across ALL pages
+    # 4. Replace nav cleanly with exact active state + inject preload & polish.css across ALL pages
     css_hash = hashlib.md5((CLONE / "assets" / "css" / "polish.css").read_bytes()).hexdigest()[:8]
     preload_logo = f'<link rel="preload" as="image" href="{BP}/assets/img/ws-b00e065b45.png">'
     css_link = f'{preload_logo}<link rel="stylesheet" href="{BP}/assets/css/polish.css?v={css_hash}">'
 
     for p in sorted(CLONE.rglob("*.html")):
+        rel = p.relative_to(CLONE)
+        page_key = "shows" if str(rel) in ("index.html", "shows/index.html") else rel.parts[0]
         t = p.read_text(encoding="utf-8")
-        t = update_nav_links(t)
+        t = replace_nav_cleanly(t, page_key)
         t = re.sub(r'<link rel="preload" as="image" href="[^"]*ws-b00e065b45\.png">', "", t)
         t = re.sub(r'<link rel="stylesheet" href="[^"]*polish\.css[^"]*">', "", t)
         t = t.replace("</head>", css_link + "</head>", 1)
         p.write_text(t, encoding="utf-8")
-    print("Updated nav + polish.css?v=" + css_hash + " across all pages")
+    print("Replaced nav + injected polish.css?v=" + css_hash + " across all pages")
 
 
 if __name__ == "__main__":
