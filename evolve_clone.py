@@ -53,7 +53,7 @@ SCHOOL_YEARS = [
             "desc": "Six students. One last chance. Music and lyrics by Jacob Richmond and Brooke Maxwell.",
             "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
             "actions": [
-                ("Show Times & Events", f"{BP}/calendar/", "gt-btn-outline"),
+                ("Show Times", f"{BP}/calendar/#ride-the-cyclone", "gt-btn-outline"),
             ],
         },
         {
@@ -67,6 +67,7 @@ SCHOOL_YEARS = [
             "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
             "actions": [
                 ("Buy Tickets", "https://gstage.booktix.com/", "gt-btn-gold"),
+                ("Show Dates", f"{BP}/calendar/#camp-evergreen", "gt-btn-outline"),
             ],
         },
         {
@@ -314,35 +315,76 @@ def fetch_outlook_events() -> list[tuple[str, str, str, str, str]]:
     return out
 
 
+def _event_badge(summary: str, upcoming: bool = False) -> str:
+    low = summary.lower()
+    if "opening" in low:
+        return '<span class="gt-ev-badge">Opening Night</span>'
+    if "closing" in low:
+        return '<span class="gt-ev-badge">Closing</span>'
+    if "pay what you can" in low:
+        return '<span class="gt-ev-badge">Pay What You Can</span>'
+    if "matin" in low:
+        return '<span class="gt-ev-badge">Matinée</span>'
+    if "hogan cup" in low:
+        return '<span class="gt-ev-badge">Improv</span>'
+    if upcoming:
+        return '<span class="gt-ev-badge is-upcoming">Upcoming</span>'
+    return ""
+
+
+def _render_event_row(d_lbl: str, t_lbl: str, title: str, detail: str, badge_html: str) -> str:
+    return f"""<li class="gt-event-item">
+<div class="gt-ev-date">{esc(d_lbl)}<span class="gt-ev-time">{esc(t_lbl)}</span></div>
+<div><p class="gt-ev-title">{esc(title)}</p>{f'<p class="gt-ev-detail">{detail}</p>' if detail else ''}</div>
+<div>{badge_html}</div>
+</li>"""
+
+
 def render_calendar_body() -> str:
     ics_events = fetch_outlook_events()
-    recent_rows = []
-    for _, d_lbl, t_lbl, summary, loc in ics_events:
-        badge = ""
-        low = summary.lower()
-        if "opening" in low:
-            badge = '<span class="gt-ev-badge">Opening Night</span>'
-        elif "closing" in low:
-            badge = '<span class="gt-ev-badge">Closing</span>'
-        elif "pay what you can" in low:
-            badge = '<span class="gt-ev-badge">Pay What You Can</span>'
-        elif "matin" in low:
-            badge = '<span class="gt-ev-badge">Matinée</span>'
-        elif "hogan cup" in low:
-            badge = '<span class="gt-ev-badge">Improv</span>'
-        recent_rows.append(f"""<li class="gt-event-item">
-<div class="gt-ev-date">{esc(d_lbl)}<span class="gt-ev-time">{esc(t_lbl)}</span></div>
-<div><p class="gt-ev-title">{esc(summary)}</p>{f'<p class="gt-ev-detail">{esc(loc)}</p>' if loc else ''}</div>
-<div>{badge}</div>
-</li>""")
+    cyclone_events = [e for e in ics_events if "ride the cyclone" in e[3].lower()]
+    evergreen_events = [e for e in ics_events if "evergreen" in e[3].lower()]
+    lesmis_events = [e for e in ics_events if "mis" in e[3].lower()]
+    other_events = [
+        e for e in ics_events
+        if e not in cyclone_events and e not in evergreen_events and e not in lesmis_events
+    ]
+
+    # Build Camp Evergreen per-show date rows (use live Outlook ICS if added, else Jan 12-16 dates)
+    if evergreen_events:
+        evergreen_rows = "".join(
+            _render_event_row(d_lbl, t_lbl, summary, esc(loc), _event_badge(summary, upcoming=True))
+            for _, d_lbl, t_lbl, summary, loc in evergreen_events
+        )
+    else:
+        evergreen_dates = [
+            ("Tue, Jan 12, 2027", "Time TBA", "The Mysteries of Camp Evergreen", "Quincy Jones Performing Arts Center", '<span class="gt-ev-badge is-upcoming">Winter Play</span>'),
+            ("Wed, Jan 13, 2027", "Time TBA", "The Mysteries of Camp Evergreen", "Quincy Jones Performing Arts Center", ""),
+            ("Thu, Jan 14, 2027", "Time TBA", "The Mysteries of Camp Evergreen", "Quincy Jones Performing Arts Center", ""),
+            ("Fri, Jan 15, 2027", "Time TBA", "The Mysteries of Camp Evergreen", "Quincy Jones Performing Arts Center", ""),
+            ("Sat, Jan 16, 2027", "Time TBA", "The Mysteries of Camp Evergreen", "Quincy Jones Performing Arts Center", '<span class="gt-ev-badge is-upcoming">Final Day</span>'),
+        ]
+        evergreen_rows = "".join(_render_event_row(*r) for r in evergreen_dates)
+
+    # Build Ride the Cyclone per-show date rows from live Outlook ICS
+    cyclone_rows = "".join(
+        _render_event_row(d_lbl, t_lbl, summary, esc(loc), _event_badge(summary))
+        for _, d_lbl, t_lbl, summary, loc in cyclone_events
+    )
+
+    # Other 2026-27 theatre events (Tech Week, Hogan Cup, etc.)
+    other_rows = "".join(
+        _render_event_row(d_lbl, t_lbl, summary, esc(loc), _event_badge(summary))
+        for _, d_lbl, t_lbl, summary, loc in other_events
+    )
 
     return f"""<!-- GT-EVOLVED-START -->
 <div class="gt-purple-canvas">
 <div class="gt-framed-panel">
 <div class="gt-page-intro">
 <div class="gt-wrap">
-<h1>Events &amp; Schedule</h1>
-<p>Upcoming auditions, performances, and theatre dates at Garfield High School. Events are synced from the Garfield Theatre Outlook calendar.</p>
+<h1>Events &amp; Show Dates</h1>
+<p>Specific performance dates for each Garfield High School Theatre production, plus auditions and club dates — synced from the Garfield Theatre Outlook calendar.</p>
 <div class="gt-events-actions">
 <a class="gt-btn gt-btn-gold" href="https://linktr.ee/garfieldtheatre" target="_blank" rel="noopener">Les Misérables Auditions &amp; Sign-Up</a>
 <a class="gt-btn gt-btn-outline" href="{esc(ICS_URL)}">Subscribe to Calendar (.ics)</a>
@@ -355,52 +397,55 @@ def render_calendar_body() -> str:
 
 <div class="gt-event-group">
 <div class="gt-year-head">
-<h2>Upcoming · 2026–27 Season</h2>
-<span class="gt-year-sub">Winter Play, Spring Musical &amp; Student Programs</span>
+<h2>Upcoming Productions · 2026–27</h2>
+<span class="gt-year-sub">Per-show performance &amp; audition schedules</span>
+</div>
+
+<div class="gt-show-schedule" id="camp-evergreen">
+<div class="gt-show-schedule-head">
+<div>
+<h3>The Mysteries of Camp Evergreen — Winter Play</h3>
+<p class="gt-show-schedule-meta">January 12–16, 2027 · Directed by Natalie Gress · Quincy Jones Performing Arts Center</p>
+</div>
+<a class="gt-btn gt-btn-gold" href="https://gstage.booktix.com/" target="_blank" rel="noopener">Buy Tickets</a>
+</div>
+<ul class="gt-event-list">{evergreen_rows}</ul>
+</div>
+
+<div class="gt-show-schedule" id="les-miserables">
+<div class="gt-show-schedule-head">
+<div>
+<h3>Les Misérables — Spring Musical</h3>
+<p class="gt-show-schedule-meta">Spring 2027 · Directed by Natalie Gress &amp; Music Directed by Blake Saunders</p>
+</div>
+<a class="gt-btn gt-btn-gold" href="https://linktr.ee/garfieldtheatre" target="_blank" rel="noopener">Audition Sign-Up</a>
 </div>
 <ul class="gt-event-list">
-<li class="gt-event-item">
-<div class="gt-ev-date">Dates on Linktree<span class="gt-ev-time">Auditions &amp; Crew</span></div>
-<div>
-<p class="gt-ev-title">Les Misérables — Spring Musical Auditions</p>
-<p class="gt-ev-detail">Quincy Jones Performing Arts Center · Open to all Garfield students. Sign up for a time slot and read the Info Packet at <a href="https://linktr.ee/garfieldtheatre" target="_blank" rel="noopener" style="color:#4B237A;font-weight:600;">linktr.ee/garfieldtheatre</a>.</p>
-</div>
-<div><span class="gt-ev-badge is-upcoming">Auditions</span></div>
-</li>
-<li class="gt-event-item">
-<div class="gt-ev-date">Jan 12–16, 2027<span class="gt-ev-time">Winter Play</span></div>
-<div>
-<p class="gt-ev-title">The Mysteries of Camp Evergreen</p>
-<p class="gt-ev-detail">Quincy Jones Performing Arts Center · Directed by Natalie Gress. Tickets at <a href="https://gstage.booktix.com/" target="_blank" rel="noopener" style="color:#4B237A;font-weight:600;">gstage.booktix.com</a>.</p>
-</div>
-<div><span class="gt-ev-badge is-upcoming">Upcoming</span></div>
-</li>
-<li class="gt-event-item">
-<div class="gt-ev-date">Spring 2027<span class="gt-ev-time">Dates TBA</span></div>
-<div>
-<p class="gt-ev-title">Les Misérables — Mainstage Performances</p>
-<p class="gt-ev-detail">Quincy Jones Performing Arts Center · Directed by Natalie Gress &amp; Music Directed by Blake Saunders.</p>
-</div>
-<div><span class="gt-ev-badge is-upcoming">Spring Musical</span></div>
-</li>
-<li class="gt-event-item">
-<div class="gt-ev-date">Fridays<span class="gt-ev-time">After school</span></div>
-<div>
-<p class="gt-ev-title">Student Improv Club</p>
-<p class="gt-ev-detail">Blackbox Theatre (Q120) · Guided by teaching artist Ben Lidgus. Open to all students.</p>
-</div>
-<div><span class="gt-ev-badge">Weekly</span></div>
-</li>
+{_render_event_row("Auditions Open", "Sign up on Linktree", "Les Misérables — Cast Auditions &amp; Crew Applications", 'Open to all Garfield students. Read the Info Packet &amp; sign up at <a href="https://linktr.ee/garfieldtheatre" target="_blank" rel="noopener" style="color:#4B237A;font-weight:600;">linktr.ee/garfieldtheatre</a>.', '<span class="gt-ev-badge is-upcoming">Auditions</span>')}
+{_render_event_row("Spring 2027", "Show dates TBA", "Les Misérables — Mainstage Performances", "Quincy Jones Performing Arts Center · Individual show nights &amp; matinées will appear here as soon as they are posted.", '<span class="gt-ev-badge is-upcoming">Spring Musical</span>')}
 </ul>
+</div>
 </div>
 
 <div class="gt-event-group">
 <div class="gt-year-head">
-<h2>2026–27 Season Highlights (Outlook Feed)</h2>
-<span class="gt-year-sub">{len(ics_events)} events from the Garfield Theatre calendar</span>
+<h2>Earlier This Season · Fall 2026</h2>
+<span class="gt-year-sub">Synced from the Garfield Theatre Outlook calendar</span>
 </div>
+
+<div class="gt-show-schedule" id="ride-the-cyclone">
+<div class="gt-show-schedule-head">
+<div>
+<h3>Ride the Cyclone — Fall Musical</h3>
+<p class="gt-show-schedule-meta">October 23–31, 2026 · 6 Performances · Quincy Jones Performing Arts Center</p>
+</div>
+</div>
+<ul class="gt-event-list">{cyclone_rows}</ul>
+</div>
+
 <ul class="gt-event-list">
-{''.join(recent_rows)}
+{other_rows}
+{_render_event_row("Fridays", "After school", "Student Improv Club", "Blackbox Theatre (Q120) · Guided by teaching artist Ben Lidgus. Open to all students.", '<span class="gt-ev-badge">Weekly</span>')}
 </ul>
 </div>
 

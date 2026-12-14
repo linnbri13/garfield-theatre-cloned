@@ -394,6 +394,43 @@ img[data-ux="Image"] {
   color: #794F0A;
 }
 
+/* Per-show date schedule blocks inside /calendar/ */
+.gt-show-schedule {
+  background: #FAF8FC;
+  border: 1px solid var(--gt-line);
+  border-left: 4px solid var(--gt-purple);
+  padding: 22px 24px 10px;
+  margin-bottom: 24px;
+  scroll-margin-top: 90px;
+}
+.gt-show-schedule-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.gt-show-schedule-head h3 {
+  font-family: var(--gt-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: .02em;
+  color: var(--gt-purple-dark);
+  margin: 0;
+}
+.gt-show-schedule-meta {
+  font-size: .9rem;
+  color: var(--gt-muted);
+  margin: 4px 0 0;
+}
+.gt-show-schedule .gt-event-list {
+  border-top: 1px solid var(--gt-line);
+}
+.gt-show-schedule .gt-event-item:last-child {
+  border-bottom: none;
+}
+
 @media (max-width: 960px) {
   .gt-grid-featured { grid-template-columns: 1fr; }
 }
