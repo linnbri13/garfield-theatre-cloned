@@ -1,0 +1,284 @@
+{
+  "shows_intro": {
+    "title": "Garfield High School Theatre — Shows",
+    "subtitle": "Three mainstage productions each school year in the Quincy Jones Performing Arts Center, plus student-led showcases and clubs. Tickets are sold through gstage.booktix.com."
+  },
+  "school_years": [
+    {
+      "year_title": "2026–27 School Year",
+      "kind": "featured",
+      "sub": "Fall Musical · Winter Play · Spring Musical",
+      "shows": [
+        {
+          "kicker": "Fall Musical",
+          "title": "Ride the Cyclone",
+          "date": "October 23–31, 2026",
+          "upcoming": false,
+          "img_url": "/assets/img/ws-055ae8cbd2.png",
+          "mode": "is-art",
+          "desc": "Six students. One last chance. Music and lyrics by Jacob Richmond and Brooke Maxwell.",
+          "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
+          "buy_tickets": false,
+          "schedule_anchor": "ride-the-cyclone",
+          "schedule_label": "Show Times"
+        },
+        {
+          "kicker": "Winter Play",
+          "title": "The Mysteries of Camp Evergreen",
+          "date": "January 15–16, 2027",
+          "upcoming": true,
+          "img_url": "/assets/img/ws-c05aa27fca.png",
+          "mode": "is-art",
+          "desc": "Garfield High School Theatre's 2026–27 Winter Play — public performances at the Quincy Jones Performing Arts Center.",
+          "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
+          "buy_tickets": false,
+          "schedule_anchor": "camp-evergreen",
+          "schedule_label": "Show Dates"
+        },
+        {
+          "kicker": "Spring Musical",
+          "title": "Les Misérables",
+          "date": "May 22–29 · Opens Fri May 22 at 7 PM",
+          "upcoming": true,
+          "img_url": "/assets/shows/les-miserables.jpg",
+          "mode": "is-art",
+          "desc": "Set against the 1832 Paris uprising, following Jean Valjean and Inspector Javert in an epic story of redemption, justice, courage, and hope.",
+          "meta": "Directed by Natalie Gress · Music Directed by Blake Saunders · Quincy Jones PAC",
+          "buy_tickets": false,
+          "schedule_anchor": "les-miserables",
+          "schedule_label": "Show Times"
+        }
+      ]
+    },
+    {
+      "year_title": "Student-Led Programs",
+      "kind": "archive",
+      "sub": "Open to all Garfield students — no experience required",
+      "shows": [
+        {
+          "kicker": "Student Showcase",
+          "title": "Dramatic Paws",
+          "date": "3+ Showcases Each Year",
+          "upcoming": false,
+          "img_url": "/assets/shows/dramatic-paws.jpg",
+          "mode": "is-photo",
+          "desc": "Students direct, stage manage, design, and produce showcases of student-created theatre, improv, video, music, and spoken word.",
+          "meta": "Run by Garfield Thespians — Troupe #5419",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Freshman Festival",
+          "title": "5 Plays, 5 Days",
+          "date": "Annual Freshman Festival",
+          "upcoming": false,
+          "img_url": "",
+          "mode": "plate",
+          "desc": "Five days from script selection to performance — one-act plays designed specifically for freshmen getting started in theatre at Garfield.",
+          "meta": "Open to incoming & current freshmen",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Weekly Club",
+          "title": "Improv Club",
+          "date": "Fridays · After School",
+          "upcoming": false,
+          "img_url": "",
+          "mode": "plate",
+          "desc": "Meets every Friday in the blackbox theatre (Q120), guided by local improviser and teaching artist Ben Lidgus.",
+          "meta": "Blackbox Theatre (Q120) · Performs at Dramatic Paws & Hogan Cup",
+          "buy_tickets": false
+        }
+      ]
+    },
+    {
+      "year_title": "2025–26 School Year",
+      "kind": "archive",
+      "sub": "Fall Play · Winter Play · Spring Musical",
+      "shows": [
+        {
+          "kicker": "Fall Play",
+          "title": "Almost, Maine",
+          "date": "November 14–22, 2025",
+          "upcoming": false,
+          "img_url": "/assets/shows/almost-maine.jpg",
+          "mode": "is-art",
+          "desc": "One cold winter night under the northern lights, the residents of Almost, Maine fall in and out of love in unexpected and hilarious ways.",
+          "meta": "Directed by Natalie Gress & Neely Seams · Quincy Jones PAC",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Winter Play",
+          "title": "James and the Giant Peach",
+          "date": "January 16–17, 2026",
+          "upcoming": false,
+          "img_url": "/assets/shows/james-and-the-giant-peach.jpg",
+          "mode": "is-photo",
+          "desc": "Roald Dahl's children's classic staged for elementary school audiences with public weekend performances.",
+          "meta": "Quincy Jones Performing Arts Center · ASL interpretation",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Spring Musical",
+          "title": "The Addams Family!",
+          "date": "May 15–23, 2026",
+          "upcoming": false,
+          "img_url": "/assets/shows/addams-family.png",
+          "mode": "is-art",
+          "desc": "America's darkest family comes to life in an original musical about love, family, honesty, and growing up.",
+          "meta": "Directed by Natalie Gress · Music Directed by Blake Saunders",
+          "buy_tickets": false
+        }
+      ]
+    },
+    {
+      "year_title": "2023–24 School Year",
+      "kind": "archive",
+      "sub": "Fall Play · Winter Play · Spring Musical",
+      "shows": [
+        {
+          "kicker": "Fall Play",
+          "title": "The Play That Goes Wrong",
+          "date": "November 2023",
+          "upcoming": false,
+          "img_url": "/assets/shows/play-that-goes-wrong.jpg",
+          "mode": "is-art",
+          "desc": "Physical comedy and theatrical chaos with student-built collapsing scenery, props, and ensemble timing.",
+          "meta": "Quincy Jones Performing Arts Center",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Winter Play",
+          "title": "Love, Loss, and What I Wore",
+          "date": "Winter 2024",
+          "upcoming": false,
+          "img_url": "/assets/shows/love-loss-and-what-i-wore.jpg",
+          "mode": "is-photo",
+          "desc": "By Nora Ephron & Delia Ephron — intimate stories of memory, friendship, and identity told through the clothes we remember.",
+          "meta": "Garfield High School Theatre",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Spring Musical",
+          "title": "Into the Woods",
+          "date": "May 14–18, 2024",
+          "upcoming": false,
+          "img_url": "/assets/shows/into-the-woods.jpg",
+          "mode": "is-art",
+          "desc": "Stephen Sondheim and James Lapine's fairy-tale musical performed with a full student cast, pit orchestra, and design crews.",
+          "meta": "Directed by Natalie Gress · Music Directed by Blake Saunders",
+          "buy_tickets": false
+        }
+      ]
+    },
+    {
+      "year_title": "2022–23 School Year",
+      "kind": "archive",
+      "sub": "Fall Play · Winter Play · Spring Musical",
+      "shows": [
+        {
+          "kicker": "Fall Play",
+          "title": "Twelfth Night",
+          "date": "Fall 2022",
+          "upcoming": false,
+          "img_url": "/assets/shows/twelfth-night.jpg",
+          "mode": "is-photo",
+          "desc": "Shakespeare's comedy of shipwrecks, disguises, and music on the Garfield stage.",
+          "meta": "Garfield High School Theatre",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Winter Play",
+          "title": "Alice at Wonderland",
+          "date": "Winter 2023",
+          "upcoming": false,
+          "img_url": "/assets/shows/alice-at-wonderland.jpg",
+          "mode": "is-photo",
+          "desc": "Down the rabbit hole with Garfield High School Theatre's cast and student tech crew.",
+          "meta": "Garfield High School Theatre",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Spring Musical",
+          "title": "Matilda the Musical",
+          "date": "Spring 2023",
+          "upcoming": false,
+          "img_url": "/assets/shows/matilda.jpg",
+          "mode": "is-art",
+          "desc": "Roald Dahl's musical about courage, imagination, and standing up for what's right.",
+          "meta": "Directed by Natalie Gress · Music Directed by Blake Saunders",
+          "buy_tickets": false
+        }
+      ]
+    },
+    {
+      "year_title": "2021–22 School Year",
+      "kind": "archive",
+      "sub": "Fall Play",
+      "shows": [
+        {
+          "kicker": "Fall Play",
+          "title": "Radium Girls",
+          "date": "November 12–20, 2021",
+          "upcoming": false,
+          "img_url": "/assets/shows/radium-girls.jpg",
+          "mode": "is-art",
+          "desc": "D.W. Gregory's drama telling the true story of the dial painters who fought for justice in the 1920s.",
+          "meta": "Directed by Natalie Gress · Quincy Jones PAC",
+          "buy_tickets": false
+        }
+      ]
+    }
+  ],
+  "schedules": [
+    {
+      "id": "camp-evergreen",
+      "title": "The Mysteries of Camp Evergreen — Winter Play",
+      "meta": "January 15–16, 2027 · Directed by Natalie Gress · Quincy Jones Performing Arts Center",
+      "buy_tickets": false,
+      "events": [
+        {"date": "Fri, Jan 15, 2027", "time": "Evening · Time TBA", "title": "The Mysteries of Camp Evergreen — Public Performance", "detail": "Quincy Jones Performing Arts Center", "badge": "Public Show"},
+        {"date": "Sat, Jan 16, 2027", "time": "Time TBA", "title": "The Mysteries of Camp Evergreen — Closing Performance", "detail": "Quincy Jones Performing Arts Center", "badge": "Closing"}
+      ]
+    },
+    {
+      "id": "les-miserables",
+      "title": "Les Misérables — Spring Musical",
+      "meta": "May 22–29 · Directed by Natalie Gress & Music Directed by Blake Saunders · Quincy Jones PAC",
+      "buy_tickets": false,
+      "events": [
+        {"date": "Fri, May 22", "time": "7:00 PM", "title": "Les Misérables — Opening Night", "detail": "Quincy Jones Performing Arts Center", "badge": "Opening Night"},
+        {"date": "Sat, May 23", "time": "2:00 PM", "title": "Les Misérables — Saturday Matinée", "detail": "Quincy Jones Performing Arts Center", "badge": "Matinée"},
+        {"date": "Sat, May 23", "time": "7:00 PM", "title": "Les Misérables — Evening Performance", "detail": "Quincy Jones Performing Arts Center", "badge": ""},
+        {"date": "Thu, May 27", "time": "7:00 PM", "title": "Les Misérables — Pay What You Can", "detail": "Quincy Jones Performing Arts Center", "badge": "Pay What You Can"},
+        {"date": "Fri, May 28", "time": "7:00 PM", "title": "Les Misérables — Evening Performance", "detail": "Quincy Jones Performing Arts Center", "badge": ""},
+        {"date": "Sat, May 29", "time": "2:00 PM", "title": "Les Misérables — Saturday Matinée", "detail": "Quincy Jones Performing Arts Center", "badge": "Matinée"},
+        {"date": "Sat, May 29", "time": "7:00 PM", "title": "Les Misérables — Closing Night", "detail": "Quincy Jones Performing Arts Center", "badge": "Closing Night"}
+      ]
+    }
+  ],
+  "cast_list": {
+    "place": "Paris, 1832 · Quincy Jones Auditorium",
+    "heading": "One Day More…",
+    "subtitle": "The 2026–27 Spring Musical company of Les Misérables is ready.",
+    "roster_label": "Official Cast List · Les Misérables",
+    "thank_you": "Thank you to every Garfield student who auditioned for Les Misérables. We are grateful for the preparation, courage, and heart everyone brought into the room.",
+    "footer_note": "Questions or role acceptance? Talk to Ms. Gress or email info@garfieldstage.org.",
+    "roles": [
+      {"role": "Jean Valjean", "student": "TBA"},
+      {"role": "Inspector Javert", "student": "TBA"},
+      {"role": "Fantine", "student": "TBA"},
+      {"role": "Cosette", "student": "TBA"},
+      {"role": "Marius Pontmercy", "student": "TBA"},
+      {"role": "Éponine Thénardier", "student": "TBA"},
+      {"role": "Enjolras", "student": "TBA"},
+      {"role": "Monsieur Thénardier", "student": "TBA"},
+      {"role": "Madame Thénardier", "student": "TBA"},
+      {"role": "Gavroche", "student": "TBA"},
+      {"role": "Young Cosette", "student": "TBA"},
+      {"role": "Young Éponine", "student": "TBA"},
+      {"role": "Bishop of Digne", "student": "TBA"},
+      {"role": "Grantaire", "student": "TBA"},
+      {"role": "Factory Foreman / Bamatabois", "student": "TBA"}
+    ]
+  }
+}
