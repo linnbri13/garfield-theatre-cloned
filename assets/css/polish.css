@@ -542,16 +542,20 @@ img[data-ux="Image"] {
   gap: 12px;
 }
 
-/* ---------- Hidden Les Misérables Cast List Reveal (matches Shows/Calendar frame) ---------- */
+/* ---------- Hidden Les Misérables Cast List Reveal ---------- */
+.gt-cast-canvas {
+  padding: 40px 20px 60px;
+}
 .gt-cast-stage {
-  max-width: 820px;
+  max-width: 840px;
   margin: 0 auto;
 }
 .gt-cast-theater {
   position: relative;
   display: grid;
   overflow: hidden;
-  border: 1px solid var(--gt-line);
+  border: none;
+  box-shadow: 0 18px 46px rgba(18, 9, 38, .38);
   background: #141219;
 }
 .gt-cast-curtain,

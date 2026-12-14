@@ -512,16 +512,8 @@ def render_cast_list_body() -> str:
 })();
 </script>"""
     return f"""<!-- GT-EVOLVED-START -->
-<div class="gt-purple-canvas">
-<div class="gt-framed-panel">
-<div class="gt-page-intro">
-<div class="gt-wrap">
-<h1>Les Misérables — Cast List</h1>
-<p>2026–27 Spring Musical · Directed by Natalie Gress &amp; Music Directed by Blake Saunders · Quincy Jones Performing Arts Center</p>
-</div>
-</div>
-<div class="gt-band">
-<div class="gt-wrap gt-cast-stage">
+<div class="gt-purple-canvas gt-cast-canvas">
+<div class="gt-cast-stage">
 <div class="gt-cast-theater" id="gt-cast-theater">
 <div class="gt-curtain-panels" aria-hidden="true">
 <div class="gt-curtain-wing gt-curtain-left"></div>
@@ -550,8 +542,6 @@ def render_cast_list_body() -> str:
 <tbody>{rows}</tbody>
 </table>
 <p class="gt-cast-note" style="margin-bottom:0;">Questions or role acceptance? Talk to Ms. Gress or email <a href="mailto:info@garfieldstage.org" style="color:#4B237A;font-weight:700;">info@garfieldstage.org</a>.</p>
-</div>
-</div>
 </div>
 </div>
 </div>
