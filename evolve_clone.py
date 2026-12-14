@@ -22,7 +22,7 @@ ICS_URL = "https://outlook.office365.com/owa/calendar/d8f858e473e84afaaf379754d4
 
 ASSET_COPIES = [
     ("artwork/almost-maine.jpg", "almost-maine.jpg"),
-    ("artwork/james-and-the-giant-peach.jpg", "james-and-the-giant-peach.jpg"),
+    ("photos/james-and-the-giant-peach/james-01.jpg", "james-and-the-giant-peach.jpg"),
     ("artwork/addams-family.png", "addams-family.png"),
     ("artwork/play-that-goes-wrong.jpg", "play-that-goes-wrong.jpg"),
     ("photos/love-loss-and-what-i-wore/love-loss-and-what-i-wore-01.jpg", "love-loss-and-what-i-wore.jpg"),
@@ -129,7 +129,7 @@ SCHOOL_YEARS = [
             "title": "James and the Giant Peach",
             "date": "January 16–17, 2026",
             "img": "james-and-the-giant-peach.jpg",
-            "mode": "is-art",
+            "mode": "is-photo",
             "desc": "Roald Dahl's children's classic staged for elementary school audiences with public weekend performances.",
             "meta": "Quincy Jones Performing Arts Center · ASL interpretation",
         },
@@ -528,19 +528,15 @@ def main() -> None:
         about_path.write_text(orig_home, encoding="utf-8")
         print("Created about-stage/index.html (Winter Play removed)")
 
-    # 2. Build Shows body: use about-stage's full Home header (with Garfield Theatre banner + stage photo!) on index.html
+    # 2. Build Shows body: use compact Shows header shell (no giant James hero photo) on both / and /shows/
+    #    (while about-stage/index.html keeps the full Home hero photo of James and the Giant Peach!)
     shows_body = render_shows_body()
-    about_html = about_path.read_text(encoding="utf-8")
-    # Put Shows body directly into the Home header shell for index.html
-    home_shows_html = replace_body(about_html, "widget-content", shows_body)
-    home_shows_html = re.sub(r"<title>[^<]*</title>", "<title>Garfield High School Theatre — Shows</title>", home_shows_html, count=1)
-    index_path.write_text(home_shows_html, encoding="utf-8")
-
     shows_path = CLONE / "shows" / "index.html"
     shows_html = replace_body(shows_path.read_text(encoding="utf-8"), "widget-content", shows_body)
     shows_html = re.sub(r"<title>[^<]*</title>", "<title>Garfield High School Theatre — Shows</title>", shows_html, count=1)
     shows_path.write_text(shows_html, encoding="utf-8")
-    print("Updated index.html (with full Home hero banner + Shows) and shows/index.html")
+    index_path.write_text(shows_html, encoding="utf-8")
+    print("Updated index.html (clean banner + Shows) and shows/index.html")
 
     # 3. Update /calendar/index.html
     cal_path = CLONE / "calendar" / "index.html"
