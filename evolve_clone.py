@@ -355,12 +355,13 @@ def render_calendar_body() -> str:
     ]
     evergreen_rows = "".join(_render_event_row(*r) for r in evergreen_dates)
 
-    # Les Misérables real performance schedule (opens Fri May 22 at 7pm, closes May 29 at 7pm, Thu PWYC, both Saturdays 2pm matinée)
+    # Les Misérables performance schedule (2 weekends: Opening Night, Sat matinée + evening, Thu PWYC, Fri evening, Sat matinée + Closing Night)
     lesmis_dates = [
         ("Fri, May 22", "7:00 PM", "Les Misérables — Opening Night", "Quincy Jones Performing Arts Center", '<span class="gt-ev-badge is-upcoming">Opening Night</span>'),
         ("Sat, May 23", "2:00 PM", "Les Misérables — Saturday Matinée", "Quincy Jones Performing Arts Center", '<span class="gt-ev-badge is-upcoming">Matinée</span>'),
         ("Sat, May 23", "7:00 PM", "Les Misérables — Evening Performance", "Quincy Jones Performing Arts Center", ""),
-        ("Thu, May 28", "7:00 PM", "Les Misérables — Pay What You Can", "Quincy Jones Performing Arts Center", '<span class="gt-ev-badge is-upcoming">Pay What You Can</span>'),
+        ("Thu, May 27", "7:00 PM", "Les Misérables — Pay What You Can", "Quincy Jones Performing Arts Center", '<span class="gt-ev-badge is-upcoming">Pay What You Can</span>'),
+        ("Fri, May 28", "7:00 PM", "Les Misérables — Evening Performance", "Quincy Jones Performing Arts Center", ""),
         ("Sat, May 29", "2:00 PM", "Les Misérables — Saturday Matinée", "Quincy Jones Performing Arts Center", '<span class="gt-ev-badge is-upcoming">Matinée</span>'),
         ("Sat, May 29", "7:00 PM", "Les Misérables — Closing Night", "Quincy Jones Performing Arts Center", '<span class="gt-ev-badge is-upcoming">Closing Night</span>'),
     ]
