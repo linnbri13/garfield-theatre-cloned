@@ -31,6 +31,7 @@ ASSET_COPIES = [
     ("photos/alice-at-wonderland/alice-at-wonderland-01.jpg", "alice-at-wonderland.jpg"),
     ("artwork/matilda.jpg", "matilda.jpg"),
     ("artwork/radium-girls.jpg", "radium-girls.jpg"),
+    ("artwork/les-miserables-cosette.jpg", "les-miserables-cosette.jpg"),
     ("photos/dramatic-paws/dramatic-paws-01.jpg", "dramatic-paws.jpg"),
 ]
 
@@ -445,6 +446,120 @@ def render_calendar_body() -> str:
 <!-- GT-EVOLVED-END -->"""
 
 
+LES_MIS_CAST = [
+    ("Jean Valjean", "TBA"),
+    ("Inspector Javert", "TBA"),
+    ("Fantine", "TBA"),
+    ("Cosette", "TBA"),
+    ("Marius Pontmercy", "TBA"),
+    ("Éponine Thénardier", "TBA"),
+    ("Enjolras", "TBA"),
+    ("Monsieur Thénardier", "TBA"),
+    ("Madame Thénardier", "TBA"),
+    ("Gavroche", "TBA"),
+    ("Young Cosette", "TBA"),
+    ("Young Éponine", "TBA"),
+    ("Bishop of Digne", "TBA"),
+    ("Grantaire", "TBA"),
+    ("Factory Foreman / Bamatabois", "TBA"),
+]
+
+
+def render_cast_list_body() -> str:
+    rows = "".join(
+        f'<tr><td><strong>{esc(role)}</strong></td><td><em>{esc(name)}</em></td></tr>'
+        for role, name in LES_MIS_CAST
+    )
+    reveal_js = """<script>
+(function(){
+  var theater = document.getElementById('gt-cast-theater');
+  var btn = document.getElementById('gt-cast-reveal-btn');
+  var curtain = document.getElementById('gt-cast-curtain');
+  var roster = document.getElementById('gt-cast-roster');
+  var resetBtn = document.getElementById('gt-cast-reset-btn');
+  if (!theater || !btn || !curtain || !roster) return;
+  var trs = roster.querySelectorAll('.gt-cast-table tbody tr');
+  trs.forEach(function(tr, i){
+    var d = (220 + i * 65) + 'ms';
+    tr.style.transitionDelay = d;
+    tr.style.animationDelay = d;
+  });
+  btn.addEventListener('click', function(){
+    btn.setAttribute('aria-expanded', 'true');
+    btn.classList.add('is-breaking');
+    setTimeout(function(){ curtain.classList.add('is-leaving'); }, 140);
+    setTimeout(function(){
+      curtain.classList.add('is-gone');
+      curtain.classList.remove('is-leaving');
+      btn.classList.remove('is-breaking');
+      roster.setAttribute('aria-hidden', 'false');
+      theater.classList.add('curtains-open');
+      roster.classList.add('is-revealed');
+    }, 420);
+  });
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function(){
+      theater.classList.remove('curtains-open');
+      roster.classList.remove('is-revealed');
+      roster.setAttribute('aria-hidden', 'true');
+      setTimeout(function(){
+        curtain.classList.remove('is-gone');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }, 720);
+    });
+  }
+})();
+</script>"""
+    return f"""<!-- GT-EVOLVED-START -->
+<div class="gt-purple-canvas">
+<div class="gt-framed-panel">
+<div class="gt-page-intro">
+<div class="gt-wrap">
+<h1>Les Misérables — Cast List</h1>
+<p>2026–27 Spring Musical · Directed by Natalie Gress &amp; Music Directed by Blake Saunders · Quincy Jones Performing Arts Center</p>
+</div>
+</div>
+<div class="gt-band">
+<div class="gt-wrap gt-cast-stage">
+<div class="gt-cast-theater" id="gt-cast-theater">
+<div class="gt-curtain-panels" aria-hidden="true">
+<div class="gt-curtain-wing gt-curtain-left"></div>
+<div class="gt-curtain-wing gt-curtain-right"></div>
+</div>
+<div class="gt-cast-curtain" id="gt-cast-curtain">
+<div class="gt-tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
+<img class="gt-cast-art" src="{BP}/assets/shows/les-miserables-cosette.jpg" alt="Cosette — Les Misérables">
+<p class="gt-cast-place">Paris, 1832 · Quincy Jones Auditorium</p>
+<h2 class="gt-cast-heading">One Day More&hellip;</h2>
+<p class="gt-cast-sub">The 2026–27 Spring Musical company of <em>Les Misérables</em> is ready.</p>
+<button type="button" class="gt-btn-seal" id="gt-cast-reveal-btn" aria-expanded="false" aria-controls="gt-cast-roster">
+<span class="gt-seal-mark" aria-hidden="true">24601</span>
+<span>Break the Seal &mdash; Reveal the Cast</span>
+</button>
+</div>
+<div class="gt-cast-roster" id="gt-cast-roster" aria-hidden="true">
+<div class="gt-tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="gt-cast-roster-bar">
+<span class="gt-cast-roster-label">Official Cast List · Les Misérables</span>
+<button type="button" class="gt-cast-reset" id="gt-cast-reset-btn">Close curtain &amp; replay</button>
+</div>
+<p class="gt-cast-note">Thank you to every Garfield student who auditioned for <em>Les Misérables</em>. We are grateful for the preparation, courage, and heart everyone brought into the room.</p>
+<table class="gt-cast-table">
+<thead><tr><th>Role</th><th>Cast Member</th></tr></thead>
+<tbody>{rows}</tbody>
+</table>
+<p class="gt-cast-note" style="margin-bottom:0;">Questions or role acceptance? Talk to Ms. Gress or email <a href="mailto:info@garfieldstage.org" style="color:#4B237A;font-weight:700;">info@garfieldstage.org</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+{reveal_js}
+<!-- GT-EVOLVED-END -->"""
+
+
 def replace_body(page_html: str, first_body_widget_cls: str, replacement: str) -> str:
     if "<!-- GT-EVOLVED-START -->" in page_html and "<!-- GT-EVOLVED-END -->" in page_html:
         return re.sub(
@@ -569,6 +684,16 @@ def main() -> None:
         )
     thesp_path.write_text(thesp_html, encoding="utf-8")
     print("Updated garfield-thespians/index.html (un-squished banner + Linktree under ITS)")
+
+    # 3c. Build hidden /cast-list/index.html matching Shows & Calendar purple-framed style (noindex, not in nav)
+    cast_path = CLONE / "cast-list" / "index.html"
+    cast_path.parent.mkdir(parents=True, exist_ok=True)
+    cast_html = replace_body(shows_path.read_text(encoding="utf-8"), "widget-content", render_cast_list_body())
+    cast_html = re.sub(r"<title>[^<]*</title>", "<title>Les Misérables — Cast List | Garfield High School Theatre</title>", cast_html, count=1)
+    if 'name="robots"' not in cast_html:
+        cast_html = cast_html.replace("<head>", '<head><meta name="robots" content="noindex, nofollow">', 1)
+    cast_path.write_text(cast_html, encoding="utf-8")
+    print("Built hidden cast-list/index.html (noindex, purple-framed, parting curtains)")
 
     # 4. Replace nav cleanly with exact active state + inject preload & polish.css across ALL pages
     css_hash = hashlib.md5((CLONE / "assets" / "css" / "polish.css").read_bytes()).hexdigest()[:8]

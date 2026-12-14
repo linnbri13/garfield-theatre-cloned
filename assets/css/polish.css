@@ -542,6 +542,234 @@ img[data-ux="Image"] {
   gap: 12px;
 }
 
+/* ---------- Hidden Les Misérables Cast List Reveal (matches Shows/Calendar frame) ---------- */
+.gt-cast-stage {
+  max-width: 820px;
+  margin: 0 auto;
+}
+.gt-cast-theater {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--gt-line);
+  background: #141219;
+}
+.gt-cast-curtain,
+.gt-cast-roster {
+  grid-area: 1 / 1;
+}
+.gt-curtain-panels {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  display: flex;
+}
+.gt-curtain-wing {
+  width: 50%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #4A0F1A 0px,
+    #5E1422 18px,
+    #3B0B14 34px,
+    #54121F 52px
+  );
+  transition: transform .85s cubic-bezier(.65, 0, .35, 1);
+  will-change: transform;
+}
+.gt-curtain-left {
+  border-right: 2px solid var(--gt-gold);
+  box-shadow: inset -14px 0 24px rgba(0, 0, 0, .45);
+}
+.gt-curtain-right {
+  border-left: 2px solid var(--gt-gold);
+  box-shadow: inset 14px 0 24px rgba(0, 0, 0, .45);
+}
+.gt-cast-theater.curtains-open .gt-curtain-left { transform: translateX(-103%); }
+.gt-cast-theater.curtains-open .gt-curtain-right { transform: translateX(103%); }
+
+.gt-tricolor {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  height: 4px;
+  margin-bottom: 24px;
+}
+.gt-tricolor span:nth-child(1) { background: #1B365D; }
+.gt-tricolor span:nth-child(2) { background: #F4F1EA; border-top: 1px solid var(--gt-line); border-bottom: 1px solid var(--gt-line); }
+.gt-tricolor span:nth-child(3) { background: #9B1C2C; }
+
+.gt-cast-curtain {
+  position: relative;
+  z-index: 8;
+  align-self: center;
+  justify-self: center;
+  background: rgba(18, 14, 22, .90);
+  color: #F4F1EA;
+  border: 1px solid rgba(217, 164, 65, .38);
+  width: min(540px, calc(100% - 36px));
+  margin: 36px 18px;
+  padding: 30px 28px 34px;
+  text-align: center;
+  transition: opacity .3s ease, transform .3s ease;
+}
+.gt-cast-curtain.is-leaving { opacity: 0; transform: scale(0.97); pointer-events: none; }
+.gt-cast-curtain.is-gone { opacity: 0; visibility: hidden; pointer-events: none; }
+.gt-cast-art {
+  max-height: 270px;
+  width: auto;
+  margin: 0 auto 20px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  display: block;
+}
+.gt-cast-place {
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #CFC2E0;
+  margin: 0 0 8px;
+}
+.gt-cast-heading {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(1.85rem, 4vw, 2.5rem);
+  font-weight: 400;
+  color: #fff;
+  margin: 0 0 10px;
+}
+.gt-cast-sub {
+  color: #DDD6E8;
+  font-size: 1rem;
+  margin: 0 auto 26px;
+  max-width: 28em;
+}
+.gt-btn-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #9B1C2C;
+  color: #fff;
+  border: 1px solid #B8293B;
+  border-radius: 3px;
+  padding: 13px 22px 13px 14px;
+  font-family: var(--gt-body);
+  font-size: .98rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background .15s ease, transform .15s ease, border-color .15s ease;
+}
+.gt-btn-seal:hover { background: #7F1523; border-color: var(--gt-gold); transform: translateY(-1px); }
+.gt-btn-seal.is-breaking {
+  background: #6B101C;
+  border-color: #E6B75D;
+  box-shadow: 0 0 0 3px rgba(217, 164, 65, .28);
+  transform: scale(0.98);
+}
+.gt-seal-mark {
+  display: inline-block;
+  font-family: Georgia, serif;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  color: #F6E6C2;
+  background: rgba(0, 0, 0, .2);
+}
+
+.gt-cast-roster {
+  background: #FFFFFF;
+  padding: 28px 32px 32px;
+  visibility: hidden;
+  pointer-events: none;
+}
+.gt-cast-roster.is-revealed { visibility: visible; pointer-events: auto; }
+.gt-cast-roster .gt-tricolor {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+}
+.gt-cast-roster.is-revealed .gt-tricolor { transform: scaleX(1); }
+.gt-cast-roster-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--gt-line);
+}
+.gt-cast-roster-label {
+  font-family: var(--gt-display);
+  font-size: 1.25rem;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--gt-purple-dark);
+}
+.gt-cast-reset {
+  background: none;
+  border: 1px solid #C9BEDA;
+  border-radius: 3px;
+  padding: 5px 12px;
+  font-family: var(--gt-body);
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--gt-muted);
+  cursor: pointer;
+}
+.gt-cast-reset:hover { border-color: var(--gt-purple); color: var(--gt-purple); }
+.gt-cast-note {
+  color: #3B3545;
+  font-size: .98rem;
+  margin: 0 0 18px;
+  line-height: 1.6;
+}
+.gt-cast-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 18px;
+}
+.gt-cast-table th,
+.gt-cast-table td {
+  border: 1px solid var(--gt-line);
+  padding: 10px 14px;
+  text-align: left;
+  font-size: .98rem;
+}
+.gt-cast-table th {
+  background: var(--gt-purple-soft);
+  color: var(--gt-purple-dark);
+  font-family: var(--gt-display);
+  font-weight: 400;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  font-size: .88rem;
+}
+@keyframes gtRoleSpotlight {
+  0% { background-color: rgba(217, 164, 65, .26); }
+  100% { background-color: transparent; }
+}
+.gt-cast-table tbody tr {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .36s ease, transform .36s ease;
+}
+.gt-cast-roster.is-revealed .gt-cast-table tbody tr {
+  opacity: 1;
+  transform: translateY(0);
+  animation: gtRoleSpotlight .85s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gt-curtain-wing, .gt-cast-curtain, .gt-cast-roster .gt-tricolor, .gt-cast-table tbody tr {
+    transition: none; animation: none; opacity: 1; transform: none;
+  }
+  .gt-cast-theater.curtains-open .gt-curtain-panels { display: none; }
+}
+
 @media (max-width: 960px) {
   .gt-grid-featured { grid-template-columns: 1fr; }
 }
@@ -556,4 +784,9 @@ img[data-ux="Image"] {
   .gt-grid-archive { grid-template-columns: 1fr; }
   .gt-event-item { grid-template-columns: 1fr; gap: 6px; padding: 16px 4px; }
   .gt-ev-badge { justify-self: start; margin-top: 4px; }
+  .gt-cast-curtain { margin: 20px 12px; width: calc(100% - 24px); padding: 22px 18px 26px; }
+  .gt-cast-art { max-height: 200px; margin-bottom: 16px; }
+  .gt-btn-seal { width: 100%; padding: 13px 16px; font-size: .94rem; }
+  .gt-cast-roster { padding: 20px 16px 24px; }
+  .gt-cast-table th, .gt-cast-table td { padding: 8px 10px; font-size: .92rem; }
 }
