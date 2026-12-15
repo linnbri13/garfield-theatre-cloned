@@ -17,7 +17,7 @@
           "img_url": "/assets/img/ws-055ae8cbd2.png",
           "mode": "is-art",
           "desc": "Six students. One last chance. Music and lyrics by Jacob Richmond and Brooke Maxwell.",
-          "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
+          "meta": "Directed by Natalie Gress · Music Directed by Ayar Newman · Quincy Jones Performing Arts Center",
           "buy_tickets": false,
           "schedule_anchor": "ride-the-cyclone",
           "schedule_label": "Show Times"
@@ -29,8 +29,8 @@
           "upcoming": true,
           "img_url": "/assets/img/ws-c05aa27fca.png",
           "mode": "is-art",
-          "desc": "Garfield High School Theatre's 2026–27 Winter Play — public performances at the Quincy Jones Performing Arts Center.",
-          "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
+          "desc": "Garfield High School Theatre's 2026–27 Winter Children's Play. Devised by 3rd Period Play Production and Playwriting.",
+          "meta": "Quincy Jones Performing Arts Center",
           "buy_tickets": false,
           "schedule_anchor": "camp-evergreen",
           "schedule_label": "Show Dates"
@@ -119,7 +119,7 @@
         },
         {
           "kicker": "Spring Musical",
-          "title": "The Addams Family!",
+          "title": "The Addams Family Musical",
           "date": "May 15–23, 2026",
           "upcoming": false,
           "img_url": "/assets/shows/addams-family.png",
@@ -137,24 +137,24 @@
       "shows": [
         {
           "kicker": "Fall Play",
-          "title": "The Play That Goes Wrong",
+          "title": "The One-Act Play That Goes Wrong",
           "date": "November 2023",
           "upcoming": false,
           "img_url": "/assets/shows/play-that-goes-wrong.jpg",
           "mode": "is-art",
           "desc": "Physical comedy and theatrical chaos with student-built collapsing scenery, props, and ensemble timing.",
-          "meta": "Quincy Jones Performing Arts Center",
+          "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
           "buy_tickets": false
         },
         {
           "kicker": "Winter Play",
-          "title": "Love, Loss, and What I Wore",
+          "title": "Revolting Teens of Sherwood",
           "date": "Winter 2024",
           "upcoming": false,
           "img_url": "/assets/shows/love-loss-and-what-i-wore.jpg",
           "mode": "is-photo",
           "desc": "By Nora Ephron & Delia Ephron — intimate stories of memory, friendship, and identity told through the clothes we remember.",
-          "meta": "Garfield High School Theatre",
+          "meta": "Directed by Neely Seams · Garfield High School Theatre",
           "buy_tickets": false
         },
         {
@@ -188,13 +188,13 @@
         },
         {
           "kicker": "Winter Play",
-          "title": "Alice at Wonderland",
+          "title": "Camp Stowaways",
           "date": "Winter 2023",
           "upcoming": false,
           "img_url": "/assets/shows/alice-at-wonderland.jpg",
           "mode": "is-photo",
-          "desc": "Down the rabbit hole with Garfield High School Theatre's cast and student tech crew.",
-          "meta": "Garfield High School Theatre",
+          "desc": "",
+          "meta": "Garfield High School Theatre · Directed by Brigid Leonard",
           "buy_tickets": false
         },
         {
@@ -236,8 +236,20 @@
       "meta": "January 15–16, 2027 · Directed by Natalie Gress · Quincy Jones Performing Arts Center",
       "buy_tickets": false,
       "events": [
-        {"date": "Fri, Jan 15, 2027", "time": "Evening · Time TBA", "title": "The Mysteries of Camp Evergreen — Public Performance", "detail": "Quincy Jones Performing Arts Center", "badge": "Public Show"},
-        {"date": "Sat, Jan 16, 2027", "time": "Time TBA", "title": "The Mysteries of Camp Evergreen — Closing Performance", "detail": "Quincy Jones Performing Arts Center", "badge": "Closing"}
+        {
+          "date": "Fri, Jan 15, 2027",
+          "time": "Evening · Time TBA",
+          "title": "The Mysteries of Camp Evergreen — Public Performance",
+          "detail": "Quincy Jones Performing Arts Center",
+          "badge": "Public Show"
+        },
+        {
+          "date": "Sat, Jan 16, 2027",
+          "time": "Time TBA",
+          "title": "The Mysteries of Camp Evergreen — Closing Performance",
+          "detail": "Quincy Jones Performing Arts Center",
+          "badge": "Closing"
+        }
       ]
     },
     {
@@ -246,13 +258,55 @@
       "meta": "May 22–29 · Directed by Natalie Gress & Music Directed by Blake Saunders · Quincy Jones PAC",
       "buy_tickets": false,
       "events": [
-        {"date": "Fri, May 22", "time": "7:00 PM", "title": "Les Misérables — Opening Night", "detail": "Quincy Jones Performing Arts Center", "badge": "Opening Night"},
-        {"date": "Sat, May 23", "time": "2:00 PM", "title": "Les Misérables — Saturday Matinée", "detail": "Quincy Jones Performing Arts Center", "badge": "Matinée"},
-        {"date": "Sat, May 23", "time": "7:00 PM", "title": "Les Misérables — Evening Performance", "detail": "Quincy Jones Performing Arts Center", "badge": ""},
-        {"date": "Thu, May 27", "time": "7:00 PM", "title": "Les Misérables — Pay What You Can", "detail": "Quincy Jones Performing Arts Center", "badge": "Pay What You Can"},
-        {"date": "Fri, May 28", "time": "7:00 PM", "title": "Les Misérables — Evening Performance", "detail": "Quincy Jones Performing Arts Center", "badge": ""},
-        {"date": "Sat, May 29", "time": "2:00 PM", "title": "Les Misérables — Saturday Matinée", "detail": "Quincy Jones Performing Arts Center", "badge": "Matinée"},
-        {"date": "Sat, May 29", "time": "7:00 PM", "title": "Les Misérables — Closing Night", "detail": "Quincy Jones Performing Arts Center", "badge": "Closing Night"}
+        {
+          "date": "Fri, May 22",
+          "time": "7:00 PM",
+          "title": "Les Misérables — Opening Night",
+          "detail": "Quincy Jones Performing Arts Center",
+          "badge": "Opening Night"
+        },
+        {
+          "date": "Sat, May 23",
+          "time": "2:00 PM",
+          "title": "Les Misérables — Saturday Matinée",
+          "detail": "Quincy Jones Performing Arts Center",
+          "badge": "Matinée"
+        },
+        {
+          "date": "Sat, May 23",
+          "time": "7:00 PM",
+          "title": "Les Misérables — Evening Performance",
+          "detail": "Quincy Jones Performing Arts Center",
+          "badge": ""
+        },
+        {
+          "date": "Thu, May 27",
+          "time": "7:00 PM",
+          "title": "Les Misérables — Pay What You Can",
+          "detail": "Quincy Jones Performing Arts Center",
+          "badge": "Pay What You Can"
+        },
+        {
+          "date": "Fri, May 28",
+          "time": "7:00 PM",
+          "title": "Les Misérables — Evening Performance",
+          "detail": "Quincy Jones Performing Arts Center",
+          "badge": ""
+        },
+        {
+          "date": "Sat, May 29",
+          "time": "2:00 PM",
+          "title": "Les Misérables — Saturday Matinée",
+          "detail": "Quincy Jones Performing Arts Center",
+          "badge": "Matinée"
+        },
+        {
+          "date": "Sat, May 29",
+          "time": "7:00 PM",
+          "title": "Les Misérables — Closing Night",
+          "detail": "Quincy Jones Performing Arts Center",
+          "badge": "Closing Night"
+        }
       ]
     }
   ],
@@ -261,24 +315,73 @@
     "heading": "One Day More…",
     "subtitle": "The 2026–27 Spring Musical company of Les Misérables is ready.",
     "roster_label": "Official Cast List · Les Misérables",
-    "thank_you": "Thank you to every Garfield student who auditioned for Les Misérables. We are grateful for the preparation, courage, and heart everyone brought into the room.",
-    "footer_note": "Questions or role acceptance? Talk to Ms. Gress or email info@garfieldstage.org.",
+    "thank_you": "Thank you to every Garfield student who auditioned for Les Misérables!",
+    "footer_note": "Questions or role acceptance? Talk to Ms. Gress!",
     "roles": [
-      {"role": "Jean Valjean", "student": "TBA"},
-      {"role": "Inspector Javert", "student": "TBA"},
-      {"role": "Fantine", "student": "TBA"},
-      {"role": "Cosette", "student": "TBA"},
-      {"role": "Marius Pontmercy", "student": "TBA"},
-      {"role": "Éponine Thénardier", "student": "TBA"},
-      {"role": "Enjolras", "student": "TBA"},
-      {"role": "Monsieur Thénardier", "student": "TBA"},
-      {"role": "Madame Thénardier", "student": "TBA"},
-      {"role": "Gavroche", "student": "TBA"},
-      {"role": "Young Cosette", "student": "TBA"},
-      {"role": "Young Éponine", "student": "TBA"},
-      {"role": "Bishop of Digne", "student": "TBA"},
-      {"role": "Grantaire", "student": "TBA"},
-      {"role": "Factory Foreman / Bamatabois", "student": "TBA"}
+      {
+        "role": "Jean Valjean",
+        "student": "TBA"
+      },
+      {
+        "role": "Inspector Javert",
+        "student": "TBA"
+      },
+      {
+        "role": "Fantine",
+        "student": "TBA"
+      },
+      {
+        "role": "Cosette",
+        "student": "TBA"
+      },
+      {
+        "role": "Marius Pontmercy",
+        "student": "TBA"
+      },
+      {
+        "role": "Éponine Thénardier",
+        "student": "TBA"
+      },
+      {
+        "role": "Enjolras",
+        "student": "TBA"
+      },
+      {
+        "role": "Monsieur Thénardier",
+        "student": "TBA"
+      },
+      {
+        "role": "Madame Thénardier",
+        "student": "TBA"
+      },
+      {
+        "role": "Gavroche",
+        "student": "TBA"
+      },
+      {
+        "role": "Young Cosette",
+        "student": "TBA"
+      },
+      {
+        "role": "Young Éponine",
+        "student": "TBA"
+      },
+      {
+        "role": "Bishop of Digne",
+        "student": "TBA"
+      },
+      {
+        "role": "Grantaire",
+        "student": "TBA"
+      },
+      {
+        "role": "Factory Foreman / Bamatabois",
+        "student": "TBA"
+      },
+      {
+        "role": "",
+        "student": ""
+      }
     ]
   }
 }
