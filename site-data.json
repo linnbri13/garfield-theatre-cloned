@@ -238,15 +238,22 @@
       "events": [
         {
           "date": "Fri, Jan 15, 2027",
-          "time": "Evening · Time TBA",
-          "title": "The Mysteries of Camp Evergreen — Public Performance",
+          "time": "7:00 PM",
+          "title": "The Mysteries of Camp Evergreen",
           "detail": "Quincy Jones Performing Arts Center",
           "badge": "Public Show"
         },
         {
           "date": "Sat, Jan 16, 2027",
-          "time": "Time TBA",
-          "title": "The Mysteries of Camp Evergreen — Closing Performance",
+          "time": "2:00 PM",
+          "title": "The Mysteries of Camp Evergreen",
+          "detail": "Quincy Jones Performing Arts Center",
+          "badge": "Matinée"
+        },
+        {
+          "date": "Sat, Jan 16, 2027",
+          "time": "7:00 PM",
+          "title": "The Mysteries of Camp Evergreen",
           "detail": "Quincy Jones Performing Arts Center",
           "badge": "Closing"
         }
@@ -271,13 +278,6 @@
           "title": "Les Misérables — Saturday Matinée",
           "detail": "Quincy Jones Performing Arts Center",
           "badge": "Matinée"
-        },
-        {
-          "date": "Sat, May 23",
-          "time": "7:00 PM",
-          "title": "Les Misérables — Evening Performance",
-          "detail": "Quincy Jones Performing Arts Center",
-          "badge": ""
         },
         {
           "date": "Thu, May 27",
