@@ -20,7 +20,14 @@
           "meta": "Directed by Natalie Gress · Music Directed by Ayar Newman · Quincy Jones Performing Arts Center",
           "buy_tickets": false,
           "schedule_anchor": "ride-the-cyclone",
-          "schedule_label": "Show Times"
+          "schedule_label": "Show Times",
+          "gallery": [
+            "/assets/shows/gallery/ride-the-cyclone-1.jpg",
+            "/assets/shows/gallery/ride-the-cyclone-2.jpg",
+            "/assets/shows/gallery/ride-the-cyclone-3.jpg",
+            "/assets/shows/gallery/ride-the-cyclone-4.jpg",
+            "/assets/shows/gallery/ride-the-cyclone-5.jpg"
+          ]
         },
         {
           "kicker": "Winter Play",
@@ -115,7 +122,14 @@
           "mode": "is-photo",
           "desc": "Roald Dahl's children's classic staged for elementary school audiences with public weekend performances.",
           "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
-          "buy_tickets": false
+          "buy_tickets": false,
+          "gallery": [
+            "/assets/shows/gallery/james-and-the-giant-peach-1.jpg",
+            "/assets/shows/gallery/james-and-the-giant-peach-2.jpg",
+            "/assets/shows/gallery/james-and-the-giant-peach-3.jpg",
+            "/assets/shows/gallery/james-and-the-giant-peach-4.jpg",
+            "/assets/shows/gallery/james-and-the-giant-peach-5.jpg"
+          ]
         },
         {
           "kicker": "Spring Musical",
@@ -144,7 +158,14 @@
           "mode": "is-photo",
           "desc": "By Nora Ephron & Delia Ephron — intimate stories of memory, friendship, and identity told through the clothes we remember.",
           "meta": "Directed by Natalie Gress · Garfield High School Theatre",
-          "buy_tickets": false
+          "buy_tickets": false,
+          "gallery": [
+            "/assets/shows/gallery/love-loss-and-what-i-wore-1.jpg",
+            "/assets/shows/gallery/love-loss-and-what-i-wore-2.jpg",
+            "/assets/shows/gallery/love-loss-and-what-i-wore-3.jpg",
+            "/assets/shows/gallery/love-loss-and-what-i-wore-4.jpg",
+            "/assets/shows/gallery/love-loss-and-what-i-wore-5.jpg"
+          ]
         },
         {
           "kicker": "Winter Play",
@@ -184,7 +205,14 @@
           "mode": "is-art",
           "desc": "Physical comedy and theatrical chaos with student-built collapsing scenery, props, and ensemble timing.",
           "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
-          "buy_tickets": false
+          "buy_tickets": false,
+          "gallery": [
+            "/assets/shows/gallery/play-that-goes-wrong-1.jpg",
+            "/assets/shows/gallery/play-that-goes-wrong-2.jpg",
+            "/assets/shows/gallery/play-that-goes-wrong-3.jpg",
+            "/assets/shows/gallery/play-that-goes-wrong-4.jpg",
+            "/assets/shows/gallery/play-that-goes-wrong-5.jpg"
+          ]
         },
         {
           "kicker": "Winter Play",
@@ -224,7 +252,14 @@
           "mode": "is-photo",
           "desc": "Shakespeare's comedy of shipwrecks, disguises, and music on the Garfield stage.",
           "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
-          "buy_tickets": false
+          "buy_tickets": false,
+          "gallery": [
+            "/assets/shows/gallery/twelfth-night-1.jpg",
+            "/assets/shows/gallery/twelfth-night-2.jpg",
+            "/assets/shows/gallery/twelfth-night-3.jpg",
+            "/assets/shows/gallery/twelfth-night-4.jpg",
+            "/assets/shows/gallery/twelfth-night-5.jpg"
+          ]
         },
         {
           "kicker": "Winter Play",
@@ -235,7 +270,14 @@
           "mode": "is-art",
           "desc": "Garfield High School Theatre's 2022–23 Winter Children's Play staged for young audiences and families.",
           "meta": "Directed by Brighid Leonard · Quincy Jones Performing Arts Center",
-          "buy_tickets": false
+          "buy_tickets": false,
+          "gallery": [
+            "/assets/shows/gallery/camp-stowaways-1.jpg",
+            "/assets/shows/gallery/camp-stowaways-2.jpg",
+            "/assets/shows/gallery/camp-stowaways-3.jpg",
+            "/assets/shows/gallery/camp-stowaways-4.jpg",
+            "/assets/shows/gallery/camp-stowaways-5.jpg"
+          ]
         },
         {
           "kicker": "Spring Musical",
@@ -246,7 +288,14 @@
           "mode": "is-art",
           "desc": "Roald Dahl's musical about courage, imagination, and standing up for what's right.",
           "meta": "Directed by Natalie Gress · Music Directed by Blake Saunders",
-          "buy_tickets": false
+          "buy_tickets": false,
+          "gallery": [
+            "/assets/shows/gallery/matilda-1.jpg",
+            "/assets/shows/gallery/matilda-2.jpg",
+            "/assets/shows/gallery/matilda-3.jpg",
+            "/assets/shows/gallery/matilda-4.jpg",
+            "/assets/shows/gallery/matilda-5.jpg"
+          ]
         }
       ]
     },
@@ -264,7 +313,14 @@
           "mode": "is-art",
           "desc": "D.W. Gregory's drama telling the true story of the dial painters who fought for justice in the 1920s.",
           "meta": "Directed by Natalie Gress · Quincy Jones PAC",
-          "buy_tickets": false
+          "buy_tickets": false,
+          "gallery": [
+            "/assets/shows/gallery/radium-girls-1.jpg",
+            "/assets/shows/gallery/radium-girls-2.jpg",
+            "/assets/shows/gallery/radium-girls-3.jpg",
+            "/assets/shows/gallery/radium-girls-4.jpg",
+            "/assets/shows/gallery/radium-girls-5.jpg"
+          ]
         },
         {
           "kicker": "Winter Play",
@@ -286,6 +342,411 @@
           "mode": "is-art",
           "desc": "Sunny Greek-island musical comedy powered by ABBA's greatest hits, following Sophie's search for her father on the eve of her wedding.",
           "meta": "Directed by Natalie Gress · Music Directed by Blake Saunders · Quincy Jones Performing Arts Center",
+          "buy_tickets": false
+        }
+      ]
+    },
+    {
+      "year_title": "2018–19 School Year",
+      "kind": "archive",
+      "sub": "Spring Musical",
+      "shows": [
+        {
+          "kicker": "Spring Musical",
+          "title": "Spring Awakening",
+          "date": "Spring 2019",
+          "upcoming": false,
+          "img_url": "/assets/shows/spring-awakening.jpg",
+          "mode": "is-art",
+          "gallery": [
+            "/assets/shows/gallery/spring-awakening-1.jpg",
+            "/assets/shows/gallery/spring-awakening-5.jpg"
+          ],
+          "desc": "Duncan Sheik and Steven Sater's rock musical adaptation of Frank Wedekind's coming-of-age drama.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        }
+      ]
+    },
+    {
+      "year_title": "2017–18 School Year",
+      "kind": "archive",
+      "sub": "Fall Play · Winter Play · Spring Musical",
+      "shows": [
+        {
+          "kicker": "Fall Play",
+          "title": "She Kills Monsters",
+          "date": "Fall 2017",
+          "upcoming": false,
+          "img_url": "/assets/shows/gallery/she-kills-monsters-1.jpg",
+          "mode": "is-photo",
+          "gallery": [
+            "/assets/shows/gallery/she-kills-monsters-5.jpg"
+          ],
+          "desc": "Qui Nguyen's dramatic comedy blending 1990s high school life with an action-packed Dungeons & Dragons quest.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Winter Play",
+          "title": "Tales from the Brothers Grimm",
+          "date": "Winter 2018",
+          "upcoming": false,
+          "img_url": "/assets/shows/gallery/brothers-grimm-1.jpg",
+          "mode": "is-photo",
+          "gallery": [
+            "/assets/shows/gallery/brothers-grimm-4.jpg",
+            "/assets/shows/gallery/brothers-grimm-5.jpg"
+          ],
+          "desc": "Garfield High School Theatre's Winter Children's Play bringing classic Brothers Grimm fairy tales to life.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Spring Musical",
+          "title": "Urinetown",
+          "date": "Spring 2018",
+          "upcoming": false,
+          "img_url": "/assets/shows/urinetown.jpg",
+          "mode": "is-art",
+          "gallery": [
+            "/assets/shows/gallery/urinetown-1.jpg",
+            "/assets/shows/gallery/urinetown-2.jpg",
+            "/assets/shows/gallery/urinetown-3.jpg",
+            "/assets/shows/gallery/urinetown-4.jpg",
+            "/assets/shows/gallery/urinetown-5.jpg"
+          ],
+          "desc": "Mark Hollmann and Greg Kotis's Tony-winning satirical musical comedy set in a drought-stricken city.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        }
+      ]
+    },
+    {
+      "year_title": "2016–17 School Year",
+      "kind": "archive",
+      "sub": "Fall Play · Winter Play · Spring Musical",
+      "shows": [
+        {
+          "kicker": "Fall Play",
+          "title": "Sylvia",
+          "date": "Fall 2016",
+          "upcoming": false,
+          "img_url": "/assets/shows/sylvia.jpg",
+          "mode": "is-art",
+          "gallery": [
+            "/assets/shows/gallery/sylvia-1.jpg",
+            "/assets/shows/gallery/sylvia-3.jpg",
+            "/assets/shows/gallery/sylvia-5.jpg"
+          ],
+          "desc": "A.R. Gurney's witty romantic comedy about a Manhattan couple whose marriage is upended by a spirited stray dog.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Winter Play",
+          "title": "A Fairy Tale Life",
+          "date": "Winter 2017",
+          "upcoming": false,
+          "img_url": "/assets/shows/gallery/a-fairy-tale-life-1.jpg",
+          "mode": "is-photo",
+          "gallery": [
+            "/assets/shows/gallery/a-fairy-tale-life-5.jpg"
+          ],
+          "desc": "Garfield High School Theatre's 2016–17 Winter Children's Play celebrating classic storybook characters.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Spring Musical",
+          "title": "In the Heights",
+          "date": "Spring 2017",
+          "upcoming": false,
+          "img_url": "/assets/shows/in-the-heights.jpg",
+          "mode": "is-art",
+          "gallery": [
+            "/assets/shows/gallery/in-the-heights-1.jpg",
+            "/assets/shows/gallery/in-the-heights-4.jpg",
+            "/assets/shows/gallery/in-the-heights-5.jpg"
+          ],
+          "desc": "Lin-Manuel Miranda and Quiara Alegría Hudes's Tony-winning musical celebrating community and dreams in Washington Heights.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        }
+      ]
+    },
+    {
+      "year_title": "2015–16 School Year",
+      "kind": "archive",
+      "sub": "Fall Play · Winter Play · Spring Musical",
+      "shows": [
+        {
+          "kicker": "Fall Play",
+          "title": "The Miss Firecracker Contest",
+          "date": "Fall 2015",
+          "upcoming": false,
+          "img_url": "/assets/shows/gallery/miss-firecracker-contest-1.jpg",
+          "mode": "is-photo",
+          "gallery": [
+            "/assets/shows/gallery/miss-firecracker-contest-5.jpg"
+          ],
+          "desc": "Beth Henley's Southern comedy about Carnelle Scott's quest to win Brookhaven's Fourth of July beauty pageant.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Winter Play",
+          "title": "Peter Pan",
+          "date": "Winter 2016",
+          "upcoming": false,
+          "img_url": "/assets/shows/peter-pan-2016.jpg",
+          "mode": "is-art",
+          "gallery": [
+            "/assets/shows/gallery/peter-pan-2016-1.jpg",
+            "/assets/shows/gallery/peter-pan-2016-4.jpg",
+            "/assets/shows/gallery/peter-pan-2016-5.jpg"
+          ],
+          "desc": "The classic adventure of Peter Pan, Wendy, and the Lost Boys taking flight to Neverland.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Spring Musical",
+          "title": "The Addams Family",
+          "date": "Spring 2016",
+          "upcoming": false,
+          "img_url": "/assets/shows/addams-family.png",
+          "mode": "is-art",
+          "gallery": [
+            "/assets/shows/gallery/addams-family-2016-1.jpg",
+            "/assets/shows/gallery/addams-family-2016-5.jpg"
+          ],
+          "desc": "The beloved musical comedy following Wednesday Addams and her wonderfully macabre family.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        }
+      ]
+    },
+    {
+      "year_title": "2014–15 School Year",
+      "kind": "archive",
+      "sub": "Fall Play · Winter Play · Spring Musical",
+      "shows": [
+        {
+          "kicker": "Fall Play",
+          "title": "Anatomy of Gray",
+          "date": "Fall 2014",
+          "upcoming": false,
+          "img_url": "/assets/shows/gallery/anatomy-of-gray-1.jpg",
+          "mode": "is-photo",
+          "gallery": [
+            "/assets/shows/gallery/anatomy-of-gray-2.jpg",
+            "/assets/shows/gallery/anatomy-of-gray-3.jpg"
+          ],
+          "desc": "Jim Leonard Jr.'s poignant fable set in 1880s Indiana when a mysterious healer arrives in the town of Gray.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Winter Play",
+          "title": "Still Life with Iris",
+          "date": "Winter 2015",
+          "upcoming": false,
+          "img_url": "/assets/shows/gallery/still-life-with-iris-1.jpg",
+          "mode": "is-photo",
+          "gallery": [],
+          "desc": "Steven Dietz's imaginative play about a young girl's journey through the magical land of Nocturno to recover her memories.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Spring Musical",
+          "title": "RENT",
+          "date": "Spring 2015",
+          "upcoming": false,
+          "img_url": "/assets/shows/rent-2015.jpg",
+          "mode": "is-art",
+          "gallery": [
+            "/assets/shows/gallery/rent-2015-1.jpg",
+            "/assets/shows/gallery/rent-2015-2.jpg",
+            "/assets/shows/gallery/rent-2015-3.jpg",
+            "/assets/shows/gallery/rent-2015-5.jpg"
+          ],
+          "desc": "Jonathan Larson's Pulitzer Prize-winning rock musical about love, art, and community in New York's East Village.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        }
+      ]
+    },
+    {
+      "year_title": "2013–14 School Year",
+      "kind": "archive",
+      "sub": "Fall Play · Winter Play · Spring Musical",
+      "shows": [
+        {
+          "kicker": "Fall Play",
+          "title": "Brighton Beach Memoirs",
+          "date": "Fall 2013",
+          "upcoming": false,
+          "img_url": "/assets/shows/brighton-beach-memoirs.jpg",
+          "mode": "is-art",
+          "gallery": [
+            "/assets/shows/gallery/brighton-beach-memoirs-1.jpg",
+            "/assets/shows/gallery/brighton-beach-memoirs-4.jpg",
+            "/assets/shows/gallery/brighton-beach-memoirs-5.jpg"
+          ],
+          "desc": "Neil Simon's semi-autobiographical coming-of-age comedy set in 1937 Brooklyn.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Winter Play",
+          "title": "The Neverending Story",
+          "date": "Winter 2014",
+          "upcoming": false,
+          "img_url": "/assets/shows/gallery/neverending-story-1.jpg",
+          "mode": "is-photo",
+          "gallery": [
+            "/assets/shows/gallery/neverending-story-2.jpg",
+            "/assets/shows/gallery/neverending-story-5.jpg"
+          ],
+          "desc": "Stage adaptation of Michael Ende's fantasy classic following Bastian and Atreyu on a quest to save Fantastica.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Spring Musical",
+          "title": "Legally Blonde",
+          "date": "Spring 2014",
+          "upcoming": false,
+          "img_url": "/assets/shows/legally-blonde.jpg",
+          "mode": "is-art",
+          "gallery": [
+            "/assets/shows/gallery/legally-blonde-1.jpg",
+            "/assets/shows/gallery/legally-blonde-2.jpg",
+            "/assets/shows/gallery/legally-blonde-5.jpg"
+          ],
+          "desc": "Upbeat musical comedy following Elle Woods as she takes on Harvard Law School and discovers her own voice.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        }
+      ]
+    },
+    {
+      "year_title": "2012–13 School Year",
+      "kind": "archive",
+      "sub": "Fall Play · Winter Play · Spring Musical",
+      "shows": [
+        {
+          "kicker": "Fall Play",
+          "title": "Fuddy Meers",
+          "date": "Fall 2012",
+          "upcoming": false,
+          "img_url": "/assets/shows/gallery/fuddy-meers-1.jpg",
+          "mode": "is-photo",
+          "gallery": [
+            "/assets/shows/gallery/fuddy-meers-2.jpg",
+            "/assets/shows/gallery/fuddy-meers-3.jpg",
+            "/assets/shows/gallery/fuddy-meers-4.jpg"
+          ],
+          "desc": "David Lindsay-Abaire's darkly comedic farce about a woman whose memory resets every morning.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Winter Play",
+          "title": "Treasure Island",
+          "date": "Winter 2013",
+          "upcoming": false,
+          "img_url": "/assets/shows/gallery/treasure-island-1.jpg",
+          "mode": "is-photo",
+          "gallery": [
+            "/assets/shows/gallery/treasure-island-2.jpg",
+            "/assets/shows/gallery/treasure-island-3.jpg",
+            "/assets/shows/gallery/treasure-island-4.jpg"
+          ],
+          "desc": "Swashbuckling stage adaptation of Robert Louis Stevenson's classic high-seas adventure.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Spring Musical",
+          "title": "West Side Story",
+          "date": "Spring 2013",
+          "upcoming": false,
+          "img_url": "/assets/shows/west-side-story.jpg",
+          "mode": "is-art",
+          "gallery": [
+            "/assets/shows/gallery/west-side-story-1.jpg",
+            "/assets/shows/gallery/west-side-story-4.jpg",
+            "/assets/shows/gallery/west-side-story-5.jpg"
+          ],
+          "desc": "Leonard Bernstein, Stephen Sondheim, and Arthur Laurents's landmark musical retelling of Romeo and Juliet.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        }
+      ]
+    },
+    {
+      "year_title": "2011–12 School Year",
+      "kind": "archive",
+      "sub": "Fall Play · Spring Musical",
+      "shows": [
+        {
+          "kicker": "Fall Play",
+          "title": "A Midsummer Night's Dream",
+          "date": "Fall 2011",
+          "upcoming": false,
+          "img_url": "/assets/shows/gallery/midsummer-nights-dream-1.jpg",
+          "mode": "is-photo",
+          "gallery": [
+            "/assets/shows/gallery/midsummer-nights-dream-5.jpg"
+          ],
+          "desc": "Shakespeare's enchanted comedy of tangled lovers, mischievous fairies, and mechanicals in the woods outside Athens.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        },
+        {
+          "kicker": "Spring Musical",
+          "title": "Hairspray",
+          "date": "Spring 2012",
+          "upcoming": false,
+          "img_url": "/assets/shows/hairspray.jpg",
+          "mode": "is-art",
+          "gallery": [
+            "/assets/shows/gallery/hairspray-1.jpg",
+            "/assets/shows/gallery/hairspray-2.jpg",
+            "/assets/shows/gallery/hairspray-3.jpg",
+            "/assets/shows/gallery/hairspray-4.jpg",
+            "/assets/shows/gallery/hairspray-5.jpg"
+          ],
+          "desc": "Joyful 1960s musical comedy following Tracy Turnblad's fight for dance, joy, and integration in Baltimore.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
+          "buy_tickets": false
+        }
+      ]
+    },
+    {
+      "year_title": "2009–10 School Year",
+      "kind": "archive",
+      "sub": "Spring Musical",
+      "shows": [
+        {
+          "kicker": "Spring Musical",
+          "title": "Curtains",
+          "date": "Spring 2010",
+          "upcoming": false,
+          "img_url": "/assets/shows/curtains.jpg",
+          "mode": "is-art",
+          "gallery": [
+            "/assets/shows/gallery/curtains-1.jpg",
+            "/assets/shows/gallery/curtains-2.jpg",
+            "/assets/shows/gallery/curtains-3.jpg",
+            "/assets/shows/gallery/curtains-4.jpg",
+            "/assets/shows/gallery/curtains-5.jpg"
+          ],
+          "desc": "Kander and Ebb's backstage musical murder mystery set in 1959 Boston.",
+          "meta": "Garfield High School Theatre · Quincy Jones PAC",
           "buy_tickets": false
         }
       ]

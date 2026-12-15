@@ -794,3 +794,51 @@ img[data-ux="Image"] {
   .gt-cast-roster { padding: 20px 16px 24px; }
   .gt-cast-table th, .gt-cast-table td { padding: 8px 10px; font-size: .92rem; }
 }
+
+/* === GT-CAROUSEL-START === */
+.gt-card-media.has-gallery img {
+  cursor: pointer;
+}
+.gt-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(22, 19, 28, 0.72);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background .15s ease, transform .15s ease;
+  user-select: none;
+}
+.gt-carousel-btn:hover {
+  background: rgba(75, 35, 122, 0.92);
+  border-color: #D9A441;
+}
+.gt-carousel-prev { left: 10px; }
+.gt-carousel-next { right: 10px; }
+.gt-carousel-count {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 4;
+  background: rgba(22, 19, 28, 0.78);
+  color: #F5F1FA;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+}
+/* === GT-CAROUSEL-END === */

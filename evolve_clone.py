@@ -42,10 +42,23 @@ def render_shows_body(data: dict) -> str:
         for s in yr.get("shows", []):
             src = s.get("img_url", "")
             mode = s.get("mode", "is-art")
+            gallery = [g for g in (s.get("gallery") or []) if g and g != src]
             if src:
-                media = (f'<div class="gt-card-media {esc(mode)}">'
-                         f'<img src="{esc(src)}" alt="{esc(s["title"])}" loading="lazy">'
-                         f'</div>')
+                slides = [{"src": src, "mode": mode}] + [{"src": g, "mode": "is-photo"} for g in gallery]
+                if len(slides) > 1:
+                    slides_attr = esc(json.dumps(slides, separators=(",", ":")))
+                    media = (
+                        f'<div class="gt-card-media {esc(mode)} has-gallery" data-slides="{slides_attr}" data-idx="0">'
+                        f'<img src="{esc(src)}" alt="{esc(s["title"])}" loading="lazy" title="Click for next photo">'
+                        f'<button type="button" class="gt-carousel-btn gt-carousel-prev" aria-label="Previous photo">&#8249;</button>'
+                        f'<button type="button" class="gt-carousel-btn gt-carousel-next" aria-label="Next photo">&#8250;</button>'
+                        f'<span class="gt-carousel-count">1 / {len(slides)}</span>'
+                        f'</div>'
+                    )
+                else:
+                    media = (f'<div class="gt-card-media {esc(mode)}">'
+                             f'<img src="{esc(src)}" alt="{esc(s["title"])}" loading="lazy">'
+                             f'</div>')
             else:
                 media = (f'<div class="gt-card-media"><div class="gt-card-plate">'
                          f'<span class="gt-card-plate-type">{esc(s.get("kicker", ""))}</span>'
@@ -99,6 +112,32 @@ def render_shows_body(data: dict) -> str:
 </div>
 </div>
 </div>
+""" + """<script>
+(function(){
+  function step(box, delta){
+    var slides;
+    try { slides = JSON.parse(box.getAttribute(data-slides) || []); } catch(e) { return; }
+    if (slides.length < 2) return;
+    var idx = (parseInt(box.getAttribute(data-idx) || 0, 10) + delta + slides.length) % slides.length;
+    box.setAttribute(data-idx, String(idx));
+    var s = slides[idx];
+    var img = box.querySelector(img);
+    if (img) img.src = s.src;
+    box.classList.remove(is-art, is-photo);
+    if (s.mode) box.classList.add(s.mode);
+    var cnt = box.querySelector(.gt-carousel-count);
+    if (cnt) cnt.textContent = (idx + 1) +  /  + slides.length;
+  }
+  document.addEventListener(click, function(ev){
+    var prev = ev.target.closest(.gt-carousel-prev);
+    if (prev) { ev.preventDefault(); step(prev.closest(.gt-card-media), -1); return; }
+    var next = ev.target.closest(.gt-carousel-next);
+    if (next) { ev.preventDefault(); step(next.closest(.gt-card-media), 1); return; }
+    var media = ev.target.closest(.gt-card-media.has-gallery);
+    if (media && ev.target.tagName === IMG) { step(media, 1); }
+  });
+})();
+</script>
 <!-- GT-EVOLVED-END -->"""
 
 
