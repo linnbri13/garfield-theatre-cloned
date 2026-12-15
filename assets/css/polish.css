@@ -804,41 +804,63 @@ img[data-ux="Image"] {
   top: 50%;
   transform: translateY(-50%);
   z-index: 4;
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(22, 19, 28, 0.72);
-  color: #fff;
-  font-size: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(22, 19, 28, 0.58);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 17px;
   line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   padding: 0;
-  transition: background .15s ease, transform .15s ease;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease, background .15s ease;
   user-select: none;
 }
+.gt-show-card:hover .gt-carousel-btn,
+.gt-card-media:focus-within .gt-carousel-btn {
+  opacity: 0.9;
+  pointer-events: auto;
+}
 .gt-carousel-btn:hover {
-  background: rgba(75, 35, 122, 0.92);
+  opacity: 1;
+  background: rgba(75, 35, 122, 0.88);
   border-color: #D9A441;
 }
-.gt-carousel-prev { left: 10px; }
-.gt-carousel-next { right: 10px; }
+.gt-carousel-prev { left: 8px; }
+.gt-carousel-next { right: 8px; }
 .gt-carousel-count {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
+  right: 8px;
+  bottom: 8px;
   z-index: 4;
-  background: rgba(22, 19, 28, 0.78);
-  color: #F5F1FA;
-  font-size: 0.74rem;
-  font-weight: 700;
+  background: rgba(22, 19, 28, 0.65);
+  color: rgba(245, 241, 250, 0.9);
+  font-size: 0.68rem;
+  font-weight: 600;
   letter-spacing: 0.04em;
-  padding: 3px 8px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 2px 7px;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity .18s ease;
   pointer-events: none;
+}
+.gt-show-card:hover .gt-carousel-count,
+.gt-card-media:focus-within .gt-carousel-count {
+  opacity: 0.9;
+}
+@media (hover: none) {
+  .gt-carousel-btn {
+    opacity: 0.65;
+    pointer-events: auto;
+  }
+  .gt-carousel-count {
+    opacity: 0.75;
+  }
 }
 /* === GT-CAROUSEL-END === */

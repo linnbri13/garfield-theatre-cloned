@@ -116,25 +116,25 @@ def render_shows_body(data: dict) -> str:
 (function(){
   function step(box, delta){
     var slides;
-    try { slides = JSON.parse(box.getAttribute(data-slides) || []); } catch(e) { return; }
+    try { slides = JSON.parse(box.getAttribute('data-slides') || '[]'); } catch(e) { return; }
     if (slides.length < 2) return;
-    var idx = (parseInt(box.getAttribute(data-idx) || 0, 10) + delta + slides.length) % slides.length;
-    box.setAttribute(data-idx, String(idx));
+    var idx = (parseInt(box.getAttribute('data-idx') || '0', 10) + delta + slides.length) % slides.length;
+    box.setAttribute('data-idx', String(idx));
     var s = slides[idx];
-    var img = box.querySelector(img);
+    var img = box.querySelector('img');
     if (img) img.src = s.src;
-    box.classList.remove(is-art, is-photo);
+    box.classList.remove('is-art', 'is-photo');
     if (s.mode) box.classList.add(s.mode);
-    var cnt = box.querySelector(.gt-carousel-count);
-    if (cnt) cnt.textContent = (idx + 1) +  /  + slides.length;
+    var cnt = box.querySelector('.gt-carousel-count');
+    if (cnt) cnt.textContent = (idx + 1) + ' / ' + slides.length;
   }
-  document.addEventListener(click, function(ev){
-    var prev = ev.target.closest(.gt-carousel-prev);
-    if (prev) { ev.preventDefault(); step(prev.closest(.gt-card-media), -1); return; }
-    var next = ev.target.closest(.gt-carousel-next);
-    if (next) { ev.preventDefault(); step(next.closest(.gt-card-media), 1); return; }
-    var media = ev.target.closest(.gt-card-media.has-gallery);
-    if (media && ev.target.tagName === IMG) { step(media, 1); }
+  document.addEventListener('click', function(ev){
+    var prev = ev.target.closest('.gt-carousel-prev');
+    if (prev) { ev.preventDefault(); step(prev.closest('.gt-card-media'), -1); return; }
+    var next = ev.target.closest('.gt-carousel-next');
+    if (next) { ev.preventDefault(); step(next.closest('.gt-card-media'), 1); return; }
+    var media = ev.target.closest('.gt-card-media.has-gallery');
+    if (media && ev.target.tagName === 'IMG') { step(media, 1); }
   });
 })();
 </script>
