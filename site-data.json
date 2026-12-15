@@ -114,7 +114,7 @@
           "img_url": "/assets/shows/james-and-the-giant-peach.jpg",
           "mode": "is-photo",
           "desc": "Roald Dahl's children's classic staged for elementary school audiences with public weekend performances.",
-          "meta": "Quincy Jones Performing Arts Center · ASL interpretation",
+          "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
           "buy_tickets": false
         },
         {
@@ -143,7 +143,7 @@
           "img_url": "/assets/shows/love-loss-and-what-i-wore.jpg",
           "mode": "is-photo",
           "desc": "By Nora Ephron & Delia Ephron — intimate stories of memory, friendship, and identity told through the clothes we remember.",
-          "meta": "Directed by Neely Seams · Garfield High School Theatre",
+          "meta": "Directed by Natalie Gress · Garfield High School Theatre",
           "buy_tickets": false
         },
         {
@@ -154,7 +154,7 @@
           "img_url": "/assets/shows/charlottes-web.png",
           "mode": "is-art",
           "desc": "Joseph Robinette's stage adaptation of E.B. White's beloved story of friendship between Wilbur the pig and Charlotte the spider.",
-          "meta": "Garfield High School Theatre · Quincy Jones Performing Arts Center",
+          "meta": "Directed by Neely Seams · Quincy Jones Performing Arts Center",
           "buy_tickets": false
         },
         {
@@ -165,7 +165,7 @@
           "img_url": "/assets/shows/footloose.jpg",
           "mode": "is-art",
           "desc": "High-energy musical celebration of music, dancing, and standing up for joy when Ren McCormack moves to a small town where dancing is banned.",
-          "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
+          "meta": "Directed by Natalie Gress · Music Directed by Blake Saunders",
           "buy_tickets": false
         }
       ]
@@ -194,7 +194,7 @@
           "img_url": "/assets/shows/revolting-teens-of-sherwood.png",
           "mode": "is-art",
           "desc": "John Maclay and Joe Foust's swashbuckling comedy twist on Robin Hood, where Maid Marian and the Merry Men-in-training must save the day.",
-          "meta": "Garfield High School Theatre · Quincy Jones Performing Arts Center",
+          "meta": "Directed by Neely Seams · Quincy Jones Performing Arts Center",
           "buy_tickets": false
         },
         {
@@ -223,7 +223,7 @@
           "img_url": "/assets/shows/twelfth-night.jpg",
           "mode": "is-photo",
           "desc": "Shakespeare's comedy of shipwrecks, disguises, and music on the Garfield stage.",
-          "meta": "Garfield High School Theatre",
+          "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
           "buy_tickets": false
         },
         {
@@ -234,7 +234,7 @@
           "img_url": "/assets/shows/camp-stowaways.jpg",
           "mode": "is-art",
           "desc": "Garfield High School Theatre's 2022–23 Winter Children's Play staged for young audiences and families.",
-          "meta": "Garfield High School Theatre · Directed by Brigid Leonard",
+          "meta": "Directed by Brighid Leonard · Quincy Jones Performing Arts Center",
           "buy_tickets": false
         },
         {
@@ -268,13 +268,13 @@
         },
         {
           "kicker": "Winter Play",
-          "title": "Alice@Wonderland",
+          "title": "Alice @ Wonderland",
           "date": "January 2022",
           "upcoming": false,
           "img_url": "/assets/shows/alice-at-wonderland.jpg",
           "mode": "is-photo",
           "desc": "A modern twist on Lewis Carroll's classic adventure as Alice tumbles into a whimsical, tech-savvy Wonderland.",
-          "meta": "Garfield High School Theatre · Quincy Jones Performing Arts Center",
+          "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
           "buy_tickets": false
         },
         {
@@ -285,7 +285,7 @@
           "img_url": "/assets/shows/mamma-mia.jpg",
           "mode": "is-art",
           "desc": "Sunny Greek-island musical comedy powered by ABBA's greatest hits, following Sophie's search for her father on the eve of her wedding.",
-          "meta": "Directed by Natalie Gress · Quincy Jones Performing Arts Center",
+          "meta": "Directed by Natalie Gress · Music Directed by Blake Saunders · Quincy Jones Performing Arts Center",
           "buy_tickets": false
         }
       ]
