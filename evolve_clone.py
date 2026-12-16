@@ -309,46 +309,81 @@ def render_cast_list_body(data: dict) -> str:
         "info@garfieldstage.org",
         '<a href="mailto:info@garfieldstage.org" style="color:#4B237A;font-weight:700;">info@garfieldstage.org</a>',
     )
-    reveal_js = """<script>
-(function(){
+    show_key = hashlib.md5(cl.get("roster_label", "Official Cast List").encode("utf-8")).hexdigest()[:8]
+    reveal_js = f"""<style>.gt-cast-theater.is-instant .gt-curtain-wing,.gt-cast-theater.is-instant .gt-cast-curtain,.gt-cast-theater.is-instant .gt-cast-roster .gt-tricolor,.gt-cast-theater.is-instant .gt-cast-table tbody tr{{transition:none!important;animation:none!important;}}</style>
+<script>
+(function(){{
   var theater = document.getElementById('gt-cast-theater');
   var btn = document.getElementById('gt-cast-reveal-btn');
   var curtain = document.getElementById('gt-cast-curtain');
   var roster = document.getElementById('gt-cast-roster');
   var resetBtn = document.getElementById('gt-cast-reset-btn');
   if (!theater || !btn || !curtain || !roster) return;
+  var STORAGE_KEY = 'gt_cast_curtain_open_{show_key}';
+  function isOpened() {{
+    try {{
+      if (window.localStorage && localStorage.getItem(STORAGE_KEY) === '1') return true;
+    }} catch (e) {{}}
+    return document.cookie.split('; ').indexOf(STORAGE_KEY + '=1') !== -1;
+  }}
+  function setOpened(val) {{
+    try {{
+      if (window.localStorage) {{
+        if (val) localStorage.setItem(STORAGE_KEY, '1');
+        else localStorage.removeItem(STORAGE_KEY);
+      }}
+    }} catch (e) {{}}
+    if (val) {{
+      document.cookie = STORAGE_KEY + '=1; path=/; max-age=15552000; SameSite=Lax';
+    }} else {{
+      document.cookie = STORAGE_KEY + '=; path=/; max-age=0; SameSite=Lax';
+    }}
+  }}
   var trs = roster.querySelectorAll('.gt-cast-table tbody tr');
-  trs.forEach(function(tr, i){
+  trs.forEach(function(tr, i){{
     var d = (220 + i * 65) + 'ms';
     tr.style.transitionDelay = d;
     tr.style.animationDelay = d;
-  });
-  btn.addEventListener('click', function(){
+  }});
+  if (isOpened()) {{
+    theater.classList.add('is-instant', 'curtains-open');
+    curtain.classList.add('is-gone');
+    roster.classList.add('is-revealed');
+    roster.setAttribute('aria-hidden', 'false');
+    btn.setAttribute('aria-expanded', 'true');
+  }}
+  btn.addEventListener('click', function(){{
+    setOpened(true);
     btn.setAttribute('aria-expanded', 'true');
     btn.classList.add('is-breaking');
-    setTimeout(function(){ curtain.classList.add('is-leaving'); }, 140);
-    setTimeout(function(){
+    setTimeout(function(){{ curtain.classList.add('is-leaving'); }}, 140);
+    setTimeout(function(){{
       curtain.classList.add('is-gone');
       curtain.classList.remove('is-leaving');
       btn.classList.remove('is-breaking');
       roster.setAttribute('aria-hidden', 'false');
       theater.classList.add('curtains-open');
       roster.classList.add('is-revealed');
-    }, 420);
-  });
-  if (resetBtn) {
-    resetBtn.addEventListener('click', function(){
+    }}, 420);
+  }});
+  if (resetBtn) {{
+    resetBtn.addEventListener('click', function(){{
+      setOpened(false);
+      if (theater.classList.contains('is-instant')) {{
+        theater.classList.remove('is-instant');
+        void theater.offsetWidth;
+      }}
       theater.classList.remove('curtains-open');
       roster.classList.remove('is-revealed');
       roster.setAttribute('aria-hidden', 'true');
-      setTimeout(function(){
+      setTimeout(function(){{
         curtain.classList.remove('is-gone');
         btn.setAttribute('aria-expanded', 'false');
         btn.focus();
-      }, 720);
-    });
-  }
-})();
+      }}, 720);
+    }});
+  }}
+}})();
 </script>"""
     return f"""<!-- GT-EVOLVED-START -->
 <div class="gt-purple-canvas gt-cast-canvas">

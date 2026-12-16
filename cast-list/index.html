@@ -669,6 +669,7 @@ if ('serviceWorker' in navigator) {
 </div>
 </div>
 </div>
+<style>.gt-cast-theater.is-instant .gt-curtain-wing,.gt-cast-theater.is-instant .gt-cast-curtain,.gt-cast-theater.is-instant .gt-cast-roster .gt-tricolor,.gt-cast-theater.is-instant .gt-cast-table tbody tr{transition:none!important;animation:none!important;}</style>
 <script>
 (function(){
   var theater = document.getElementById('gt-cast-theater');
@@ -677,13 +678,41 @@ if ('serviceWorker' in navigator) {
   var roster = document.getElementById('gt-cast-roster');
   var resetBtn = document.getElementById('gt-cast-reset-btn');
   if (!theater || !btn || !curtain || !roster) return;
+  var STORAGE_KEY = 'gt_cast_curtain_open_a461b41c';
+  function isOpened() {
+    try {
+      if (window.localStorage && localStorage.getItem(STORAGE_KEY) === '1') return true;
+    } catch (e) {}
+    return document.cookie.split('; ').indexOf(STORAGE_KEY + '=1') !== -1;
+  }
+  function setOpened(val) {
+    try {
+      if (window.localStorage) {
+        if (val) localStorage.setItem(STORAGE_KEY, '1');
+        else localStorage.removeItem(STORAGE_KEY);
+      }
+    } catch (e) {}
+    if (val) {
+      document.cookie = STORAGE_KEY + '=1; path=/; max-age=15552000; SameSite=Lax';
+    } else {
+      document.cookie = STORAGE_KEY + '=; path=/; max-age=0; SameSite=Lax';
+    }
+  }
   var trs = roster.querySelectorAll('.gt-cast-table tbody tr');
   trs.forEach(function(tr, i){
     var d = (220 + i * 65) + 'ms';
     tr.style.transitionDelay = d;
     tr.style.animationDelay = d;
   });
+  if (isOpened()) {
+    theater.classList.add('is-instant', 'curtains-open');
+    curtain.classList.add('is-gone');
+    roster.classList.add('is-revealed');
+    roster.setAttribute('aria-hidden', 'false');
+    btn.setAttribute('aria-expanded', 'true');
+  }
   btn.addEventListener('click', function(){
+    setOpened(true);
     btn.setAttribute('aria-expanded', 'true');
     btn.classList.add('is-breaking');
     setTimeout(function(){ curtain.classList.add('is-leaving'); }, 140);
@@ -698,6 +727,11 @@ if ('serviceWorker' in navigator) {
   });
   if (resetBtn) {
     resetBtn.addEventListener('click', function(){
+      setOpened(false);
+      if (theater.classList.contains('is-instant')) {
+        theater.classList.remove('is-instant');
+        void theater.offsetWidth;
+      }
       theater.classList.remove('curtains-open');
       roster.classList.remove('is-revealed');
       roster.setAttribute('aria-hidden', 'true');
