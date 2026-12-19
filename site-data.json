@@ -841,12 +841,12 @@
     "footer_note": "",
     "roles": [
       {
-        "role": "INSPECTOR JAVERT",
-        "student": "Evan L"
-      },
-      {
         "role": "JEAN VALJEAN",
         "student": "Hugo SH"
+      },
+      {
+        "role": "INSPECTOR JAVERT",
+        "student": "Evan L"
       },
       {
         "role": "FANTINE",
