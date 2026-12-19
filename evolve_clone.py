@@ -302,7 +302,7 @@ def render_cast_list_body(data: dict) -> str:
     cl = data.get("cast_list", {})
     rows = "".join(
         f'<tr><td><strong>{esc(r.get("role", ""))}</strong></td>'
-        f'<td>{("<em>TBA</em>" if r.get("student", "").strip().upper() == "TBA" else esc(r.get("student", "")))}</td></tr>'
+        f'<td>{("<em>" + esc(r.get("student", "").strip()) + "</em>" if r.get("student", "").strip().upper() in ("TBA", "TBD") else esc(r.get("student", "")))}</td></tr>'
         for r in cl.get("roles", [])
     )
     footer = esc(cl.get("footer_note", "")).replace(

@@ -841,68 +841,160 @@
     "footer_note": "Questions or role acceptance? Talk to Ms. Gress!",
     "roles": [
       {
-        "role": "Jean Valjean",
-        "student": "TBA"
+        "role": "Javert",
+        "student": "Evan L"
       },
       {
-        "role": "Inspector Javert",
-        "student": "TBA"
+        "role": "Valjean",
+        "student": "Hugo SH"
       },
       {
         "role": "Fantine",
-        "student": "TBA"
-      },
-      {
-        "role": "Cosette",
-        "student": "TBA"
-      },
-      {
-        "role": "Marius Pontmercy",
-        "student": "TBA"
-      },
-      {
-        "role": "Éponine Thénardier",
-        "student": "TBA"
-      },
-      {
-        "role": "Enjolras",
-        "student": "TBA"
-      },
-      {
-        "role": "Monsieur Thénardier",
-        "student": "TBA"
+        "student": "Ayar N"
       },
       {
         "role": "Madame Thénardier",
-        "student": "TBA"
+        "student": "Eleanor W"
       },
       {
-        "role": "Gavroche",
-        "student": "TBA"
+        "role": "Thénardier",
+        "student": "Oliver F"
       },
       {
-        "role": "Young Cosette",
-        "student": "TBA"
+        "role": "Enjolras",
+        "student": "Roba R"
       },
       {
-        "role": "Young Éponine",
-        "student": "TBA"
+        "role": "Marius",
+        "student": "Zia M"
       },
       {
-        "role": "Bishop of Digne",
-        "student": "TBA"
+        "role": "Éponine",
+        "student": "Saumya P"
+      },
+      {
+        "role": "Cosette",
+        "student": "Maya V"
+      },
+      {
+        "role": "Bishop",
+        "student": "Luna M"
+      },
+      {
+        "role": "Combeferre",
+        "student": "Penelope L"
+      },
+      {
+        "role": "Feuilly",
+        "student": "Cilan D"
+      },
+      {
+        "role": "Courfeyrac",
+        "student": "Uriel WA"
+      },
+      {
+        "role": "Joly",
+        "student": "Lia P"
       },
       {
         "role": "Grantaire",
-        "student": "TBA"
+        "student": "Calvin M"
       },
       {
-        "role": "Factory Foreman / Bamatabois",
-        "student": "TBA"
+        "role": "Prouvaire",
+        "student": "Ada J"
       },
       {
-        "role": "",
-        "student": ""
+        "role": "Shop Girl 1",
+        "student": "Vivienne J"
+      },
+      {
+        "role": "Shop Girl 2",
+        "student": "Ella D"
+      },
+      {
+        "role": "Shop Girl 3",
+        "student": "Remy D"
+      },
+      {
+        "role": "Shop Girl 4",
+        "student": "Violet A"
+      },
+      {
+        "role": "Shop Girl 5",
+        "student": "Zola L"
+      },
+      {
+        "role": "Sailor 1",
+        "student": "Miranda RW"
+      },
+      {
+        "role": "Old Woman 2",
+        "student": "Julia L"
+      },
+      {
+        "role": "Brujon",
+        "student": "Clara C"
+      },
+      {
+        "role": "Babet",
+        "student": "Ariana H"
+      },
+      {
+        "role": "Claquesous",
+        "student": "Harper E"
+      },
+      {
+        "role": "Major Domo",
+        "student": "Alexis K"
+      },
+      {
+        "role": "Ensemble",
+        "student": "Eldana Abraha, Inaya Amin, Alsea Brashears, Kai Cartwright, My'ana Coleman, Spender Condit, Malcolm Doty, Trinity Harren-Lewis, Jayshawn Jorgenson, Brynn Kremer-Ricciotti, Adaleine Kuffner, Grady Lammers, Pedro Lopez, Harper McClure, Zoe Purcell, Sonia Raman, Halima Redewn, Amelia Reed, Fiona Rodriguez, Min Seidler, Rey Taft-Tryba, Finn Thompson, Asiya Torre, Sunny Trader, Rile Vian, R'Queen Wooten-Davison"
+      },
+      {
+        "role": "Swing — Javert",
+        "student": "Calvin M"
+      },
+      {
+        "role": "Swing — Valjean",
+        "student": "Zia M"
+      },
+      {
+        "role": "Swing — Fantine",
+        "student": "Julia L"
+      },
+      {
+        "role": "Swing — Madame Thénardier",
+        "student": "Zola L"
+      },
+      {
+        "role": "Swing — Enjolras",
+        "student": "Luna M"
+      },
+      {
+        "role": "Swing — Marius",
+        "student": "Cilan D"
+      },
+      {
+        "role": "Swing — Éponine",
+        "student": "Lia P"
+      },
+      {
+        "role": "Swing — Cosette",
+        "student": "Violet A"
+      },
+      {
+        "role": "Lesgles",
+        "student": "TBD"
+      },
+      {
+        "role": "Little Cosette",
+        "student": "TBD"
+      },
+      {
+        "role": "Gavroche",
+        "student": "TBD"
       }
     ]
   }
