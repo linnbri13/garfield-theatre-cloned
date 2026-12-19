@@ -841,43 +841,43 @@
     "footer_note": "Questions or role acceptance? Talk to Ms. Gress!",
     "roles": [
       {
-        "role": "Javert",
+        "role": "INSPECTOR JAVERT",
         "student": "Evan L"
       },
       {
-        "role": "Valjean",
+        "role": "JEAN VALJEAN",
         "student": "Hugo SH"
       },
       {
-        "role": "Fantine",
+        "role": "FANTINE",
         "student": "Ayar N"
       },
       {
-        "role": "Madame Thénardier",
+        "role": "MADAME THÉNARDIER",
         "student": "Eleanor W"
       },
       {
-        "role": "Thénardier",
+        "role": "MONSIEUR THÉNARDIER",
         "student": "Oliver F"
       },
       {
-        "role": "Enjolras",
+        "role": "ENJOLRAS",
         "student": "Roba R"
       },
       {
-        "role": "Marius",
+        "role": "MARIUS PONTMERCY",
         "student": "Zia M"
       },
       {
-        "role": "Éponine",
+        "role": "ÉPONINE THÉNARDIER",
         "student": "Saumya P"
       },
       {
-        "role": "Cosette",
+        "role": "COSETTE",
         "student": "Maya V"
       },
       {
-        "role": "Bishop",
+        "role": "BISHOP OF DIGNE",
         "student": "Luna M"
       },
       {
@@ -950,7 +950,7 @@
       },
       {
         "role": "Ensemble",
-        "student": "Eldana Abraha, Inaya Amin, Alsea Brashears, Kai Cartwright, My'ana Coleman, Spender Condit, Malcolm Doty, Trinity Harren-Lewis, Jayshawn Jorgenson, Brynn Kremer-Ricciotti, Adaleine Kuffner, Grady Lammers, Pedro Lopez, Harper McClure, Zoe Purcell, Sonia Raman, Halima Redewn, Amelia Reed, Fiona Rodriguez, Min Seidler, Rey Taft-Tryba, Finn Thompson, Asiya Torre, Sunny Trader, Rile Vian, R'Queen Wooten-Davison"
+        "student": "Eldana A, Inaya A, Alsea B, Kai C, My'ana C, Spender C, Malcolm D, Trinity HL, Jayshawn J, Brynn KR, Adaleine K, Grady L, Pedro L, Harper M, Zoe P, Sonia R, Halima R, Amelia R, Fiona R, Min S, Rey TT, Finn T, Asiya T, Sunny T, Rile V, R'Queen WD"
       },
       {
         "role": "Swing — Javert",
@@ -985,15 +985,11 @@
         "student": "Violet A"
       },
       {
-        "role": "Lesgles",
+        "role": "LITTLE COSETTE",
         "student": "TBD"
       },
       {
-        "role": "Little Cosette",
-        "student": "TBD"
-      },
-      {
-        "role": "Gavroche",
+        "role": "GAVROCHE",
         "student": "TBD"
       }
     ]
