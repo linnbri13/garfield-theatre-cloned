@@ -606,13 +606,13 @@ img[data-ux="Image"] {
 .gt-cast-curtain {
   position: relative;
   z-index: 8;
-  align-self: center;
+  align-self: start;
   justify-self: center;
   background: rgba(18, 14, 22, .90);
   color: #F4F1EA;
   border: 1px solid rgba(217, 164, 65, .38);
   width: min(540px, calc(100% - 36px));
-  margin: 36px 18px;
+  margin: 48px 18px 36px;
   padding: 30px 28px 34px;
   text-align: center;
   transition: opacity .3s ease, transform .3s ease;
@@ -744,6 +744,10 @@ img[data-ux="Image"] {
   text-align: left;
   font-size: .98rem;
 }
+.gt-cast-table td:first-child {
+  white-space: nowrap;
+  width: 1%;
+}
 .gt-cast-table th {
   background: var(--gt-purple-soft);
   color: var(--gt-purple-dark);
@@ -788,11 +792,16 @@ img[data-ux="Image"] {
   .gt-grid-archive { grid-template-columns: 1fr; }
   .gt-event-item { grid-template-columns: 1fr; gap: 6px; padding: 16px 4px; }
   .gt-ev-badge { justify-self: start; margin-top: 4px; }
-  .gt-cast-curtain { margin: 20px 12px; width: calc(100% - 24px); padding: 22px 18px 26px; }
+  .gt-cast-curtain { margin: 24px 12px; width: calc(100% - 24px); padding: 22px 18px 26px; }
   .gt-cast-art { max-height: 200px; margin-bottom: 16px; }
   .gt-btn-seal { width: 100%; padding: 13px 16px; font-size: .94rem; }
-  .gt-cast-roster { padding: 20px 16px 24px; }
-  .gt-cast-table th, .gt-cast-table td { padding: 8px 10px; font-size: .92rem; }
+  .gt-cast-roster { padding: 20px 14px 24px; }
+  .gt-cast-table th, .gt-cast-table td { padding: 8px 8px; font-size: .84rem; }
+}
+@media (max-width: 520px) {
+  .gt-cast-roster { padding: 18px 10px 22px; }
+  .gt-cast-table th, .gt-cast-table td { padding: 7px 7px; font-size: .8rem; }
+  .gt-cast-table td:first-child { font-size: .72rem; padding: 7px 6px; }
 }
 
 /* === GT-CAROUSEL-START === */

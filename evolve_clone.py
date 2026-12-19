@@ -415,7 +415,7 @@ def render_cast_list_body(data: dict) -> str:
 <thead><tr><th>Role</th><th>Cast Member</th></tr></thead>
 <tbody>{rows}</tbody>
 </table>
-<p class="gt-cast-note" style="margin-bottom:0;">{footer}</p>
+{f'<p class="gt-cast-note" style="margin-bottom:0;">{footer}</p>' if footer.strip() else ""}
 </div>
 </div>
 </div>
